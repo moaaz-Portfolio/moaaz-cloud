@@ -101,53 +101,88 @@ func main() {
 			http.Error(w, "POST required", http.StatusMethodNotAllowed)
 			return
 		}
+		// Stream the multipart request directly to the USB disk. Do not use
+		// ParseMultipartForm: it spills large uploads into the router's tiny /tmp.
 		r.Body = http.MaxBytesReader(w, r.Body, 1024*1024*1024)
-		if err := r.ParseMultipartForm(8 << 20); err != nil {
-			http.Error(w, "upload too large or invalid", http.StatusBadRequest)
+		mediaType := r.Header.Get("Content-Type")
+		_, params, err := mime.ParseMediaType(mediaType)
+		if err != nil || params["boundary"] == "" {
+			http.Error(w, "invalid multipart request", http.StatusBadRequest)
 			return
 		}
-		_, err := safePath(r.FormValue("path"))
-		if err != nil {
-			http.Error(w, err.Error(), http.StatusBadRequest)
-			return
-		}
-		files := r.MultipartForm.File["file"]
-		if len(files) == 0 {
-			http.Error(w, "file missing", http.StatusBadRequest)
-			return
-		}
-		for _, header := range files {
-			name := filepath.Base(header.Filename)
-			if name == "." || name == string(os.PathSeparator) || name == "" {
+		reader := multipart.NewReader(r.Body, params["boundary"])
+		storagePath := ""
+		uploaded := 0
+		for {
+			part, nextErr := reader.NextPart()
+			if nextErr == io.EOF {
+				break
+			}
+			if nextErr != nil {
+				http.Error(w, "invalid upload stream", http.StatusBadRequest)
+				return
+			}
+			field := part.FormName()
+			filename := part.FileName()
+			if field == "path" && filename == "" {
+				value, readErr := io.ReadAll(io.LimitReader(part, 4097))
+				part.Close()
+				if readErr != nil || len(value) > 4096 {
+					http.Error(w, "invalid destination path", http.StatusBadRequest)
+					return
+				}
+				storagePath = string(value)
+				if _, pathErr := safePath(storagePath); pathErr != nil {
+					http.Error(w, pathErr.Error(), http.StatusBadRequest)
+					return
+				}
 				continue
 			}
-			dst, err := safePath(strings.TrimPrefix(filepath.Join(r.FormValue("path"), name), "./"))
-			if err != nil {
-				http.Error(w, err.Error(), http.StatusBadRequest)
+			if field != "file" || filename == "" {
+				part.Close()
+				continue
+			}
+			if uploaded == 0 {
+				if _, pathErr := safePath(storagePath); pathErr != nil {
+					part.Close()
+					http.Error(w, "destination path missing or invalid", http.StatusBadRequest)
+					return
+				}
+			}
+			filename = strings.ReplaceAll(filename, "\\", "/")
+			name := filepath.Base(filename)
+			if name == "." || name == "/" || name == "" {
+				part.Close()
+				continue
+			}
+			dst, pathErr := safePath(strings.TrimPrefix(filepath.Join(storagePath, name), "./"))
+			if pathErr != nil {
+				part.Close()
+				http.Error(w, pathErr.Error(), http.StatusBadRequest)
 				return
 			}
-			src, err := header.Open()
-			if err != nil {
-				http.Error(w, err.Error(), http.StatusBadRequest)
+			out, createErr := os.Create(dst)
+			if createErr != nil {
+				part.Close()
+				http.Error(w, createErr.Error(), http.StatusInternalServerError)
 				return
 			}
-			out, err := os.Create(dst)
-			if err != nil {
-				src.Close()
-				http.Error(w, err.Error(), http.StatusInternalServerError)
-				return
-			}
-			_, copyErr := io.Copy(out, src)
+			_, copyErr := io.Copy(out, part)
 			closeErr := out.Close()
-			src.Close()
+			part.Close()
 			if copyErr != nil || closeErr != nil {
+				_ = os.Remove(dst)
 				http.Error(w, "write failed", http.StatusInternalServerError)
 				return
 			}
+			uploaded++
+		}
+		if uploaded == 0 {
+			http.Error(w, "file missing", http.StatusBadRequest)
+			return
 		}
 		jsonReply(w, map[string]bool{"ok": true})
 	})
-
 	http.HandleFunc("/api/mkdir", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodPost {
 			http.Error(w, "POST required", http.StatusMethodNotAllowed)
