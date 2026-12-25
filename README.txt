@@ -1,26 +1,51 @@
-NEXCLOUD — redesigned interface
+MOAAZ CLOUD
+===========
 
-Files:
-- main.go   Go HTTP server (unchanged API)
-- index.html Redesigned responsive Arabic RTL interface
-- go.mod    Minimal Go module declaration
+MOAAZ CLOUD is a lightweight, self-hosted file server for the ZTE router USB storage.
 
-Storage path configured in main.go:
-/mnt/usb2_1
+Features
+--------
+- Arabic RTL dashboard with a dark and gold interface.
+- First-run administrator setup and password-protected login.
+- Separate private directory for every user.
+- Optional password on each user account.
+- Per-user storage quota, enforced during uploads.
+- Disk capacity and user-space usage display.
+- File upload, download, preview, rename, delete, and folder creation.
+- All user file operations are scoped to the signed-in user's directory.
+- Configuration is stored on the mounted USB drive at .moaaz-cloud/state.json.
 
-HTTP port:
-8080
+Router target
+-------------
+- Go 1.19.13
+- GOOS=linux
+- GOARCH=mips
+- GOMIPS=softfloat (MIPS big-endian)
+- CGO_ENABLED=0
+- HTTP port 8080
+- Storage mount: /mnt/usb2_1
 
-The interface uses the existing API endpoints:
-/api/list, /api/upload, /api/mkdir, /api/delete, /api/file
+Build
+-----
+The GitHub Actions workflow .github/workflows/build-mips.yml builds and verifies
+the MIPS ELF binary. Download the moaaz-cloud-mips artifact from the successful
+workflow run.
 
-Build from Windows PowerShell in this folder:
-$env:GOOS="linux"
-$env:GOARCH="mips"
-$env:GOMIPS="softfloat"
-$env:CGO_ENABLED="0"
-$env:GOMAXPROCS="1"
-go build -p=1 -trimpath -ldflags="-s -w" -o nexcloud .
+Manual build from the repository directory:
 
-Important: NEXCLOUD currently has no login/password layer. Keep port 8080
-inside a trusted local network; do not expose it directly to the internet.
+  GOOS=linux GOARCH=mips GOMIPS=softfloat CGO_ENABLED=0 GOMAXPROCS=1 \
+    go build -p 1 -trimpath -ldflags="-s -w" -o moaaz-cloud-mips .
+
+First start
+-----------
+Mount the USB drive at /mnt/usb2_1 using a writable NTFS/FUSE mount.
+Start the binary as a background process. Open http://ROUTER-LAN-IP:8080.
+On first visit, create the administrator name, username, and password.
+Then sign in and create individual user spaces from "مساحات المستخدمين".
+
+Security notes
+--------------
+Keep port 8080 on the trusted local network. Do not forward it to the public
+internet. Passwords are stored as salted iterative HMAC-SHA256 digests.
+Sessions are held in memory and expire after 12 hours. Restarting the server
+signs all users out. User files are isolated by server-side path checks.

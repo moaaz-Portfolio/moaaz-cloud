@@ -20,9 +20,14 @@ jobs:
           GOARCH: mips
           GOMIPS: softfloat
           CGO_ENABLED: '0'
-        run: go build -trimpath -ldflags="-s -w" -o moaaz-cloud-mips .
-      - name: Verify ELF
-        run: file moaaz-cloud-mips
+          GOMAXPROCS: '1'
+        run: go build -p 1 -trimpath -ldflags="-s -w" -o moaaz-cloud-mips .
+      - name: Verify MIPS ELF and checksum
+        run: |
+          file moaaz-cloud-mips
+          readelf -h moaaz-cloud-mips | grep -E 'Class:.*ELF32|Data:.*big endian|Machine:.*MIPS'
+          sha256sum moaaz-cloud-mips
+          stat -c 'Binary size: %s bytes' moaaz-cloud-mips
       - uses: actions/upload-artifact@v4
         with:
           name: moaaz-cloud-mips

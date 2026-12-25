@@ -3,254 +3,551 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f6f7f9">
-<title>NEXCLOUD — مساحة التخزين الشخصية</title>
+<meta name="theme-color" content="#090b10">
+<title>MOAAZ CLOUD — التخزين الشخصي</title>
 <style>
-:root{
-  color-scheme:light;
-  --bg:#f5f6f8;--surface:#fff;--surface-2:#fafbfc;--ink:#171a22;
-  --muted:#727887;--muted-2:#9ba1ad;--line:#e8eaf0;--line-strong:#dfe3ea;
-  --accent:#f48135;--accent-dark:#d96520;--accent-soft:#fff1e7;
-  --green:#16845b;--green-soft:#e9f7f0;--blue:#3478d4;--blue-soft:#edf4ff;
-  --danger:#c94b4b;--danger-soft:#fff0f0;--shadow:0 18px 50px rgba(25,35,55,.055);
-  --radius:18px;--font:Tahoma,"Segoe UI",Arial,sans-serif;
-}
+:root{color-scheme:dark;--bg:#090b10;--panel:#11151d;--panel2:#151b25;--line:#252d39;--gold:#d7b56d;--gold2:#f0d79b;--text:#f3f1eb;--muted:#9aa3b1;--dim:#687281;--green:#65c59a;--red:#e27f79;--blue:#82aee8;--radius:18px;font-family:"Tajawal","Segoe UI",Tahoma,Arial,sans-serif}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased}
-button,input{font:inherit}
-button{cursor:pointer}
-.topbar{height:72px;background:rgba(255,255,255,.9);border-bottom:1px solid var(--line);display:flex;align-items:center;position:sticky;top:0;z-index:20;backdrop-filter:blur(16px)}
-.topbar-inner{width:min(1180px,calc(100% - 48px));margin:auto;display:flex;align-items:center;justify-content:space-between;gap:22px}
-.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);direction:ltr}
-.brand-mark{width:34px;height:34px;border-radius:11px;background:var(--ink);display:grid;place-items:center;box-shadow:0 5px 12px #171a2220}
-.brand-mark svg{width:20px;height:20px}
-.brand-name{font-size:18px;font-weight:800;letter-spacing:1.35px}
-.brand-name span{color:var(--accent)}
-.topbar-right{display:flex;align-items:center;gap:18px}
-.network-label{font-size:10px;letter-spacing:1.35px;color:#9aa0ac;direction:ltr;font-weight:700}
-.status{height:32px;padding:0 11px;border:1px solid #d9eee4;background:#f3fbf7;border-radius:999px;display:inline-flex;align-items:center;gap:7px;color:var(--green);font-size:12px;font-weight:700;white-space:nowrap}
-.status-dot{width:7px;height:7px;border-radius:50%;background:#20a66e;box-shadow:0 0 0 4px #20a66e18;animation:pulse 2.2s ease-in-out infinite}
-.shell{width:min(1180px,calc(100% - 48px));margin:0 auto;padding:48px 0 34px}
-.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:26px;margin-bottom:30px;animation:rise .55s both}
-.eyebrow{display:flex;align-items:center;gap:9px;color:#9a6a49;font-size:10px;font-weight:800;letter-spacing:1.45px;margin-bottom:12px}
-.eyebrow:before{content:"";width:20px;height:2px;background:var(--accent);border-radius:2px}
-h1{font-size:clamp(27px,4vw,38px);letter-spacing:-1.25px;line-height:1.25;margin:0;font-weight:800}
-.page-desc{color:var(--muted);font-size:14px;line-height:1.9;margin:9px 0 0;max-width:610px}
-.head-note{display:flex;align-items:center;gap:10px;padding:12px 15px;background:#fff;border:1px solid var(--line);border-radius:13px;color:#666d7b;font-size:12px;white-space:nowrap;box-shadow:0 4px 15px #1a273608}
-.head-note svg{color:var(--accent);width:17px;height:17px}
-.workspace{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden;animation:rise .65s .08s both;position:relative}
-.workspace-top{padding:23px 26px 18px;border-bottom:1px solid var(--line)}
-.workspace-title{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:18px}
-.workspace-title h2{font-size:16px;margin:0;font-weight:800;letter-spacing:-.2px}
-.item-count{font-size:11px;color:var(--muted);background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:6px 9px;white-space:nowrap}
-.breadcrumbs{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:var(--muted);font-size:12px;min-height:27px}
-.crumb{border:0;background:transparent;color:#737b89;padding:4px 3px;border-radius:6px;font-size:12px;transition:color .18s,background .18s}
-.crumb:hover{color:var(--accent-dark);background:var(--accent-soft)}
-.crumb.current{color:var(--ink);font-weight:700;cursor:default}
-.crumb-sep{color:#c3c8d1;font-size:15px}
-.toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 26px;border-bottom:1px solid var(--line);background:#fdfdfe}
-.toolbar-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.btn{height:40px;padding:0 14px;border:1px solid var(--line-strong);background:#fff;color:#424956;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:12px;font-weight:700;transition:transform .18s,border-color .18s,background .18s,box-shadow .18s;white-space:nowrap}
-.btn svg{width:16px;height:16px;flex:none}
-.btn:hover{border-color:#cbd1dc;background:#fafbfc;transform:translateY(-1px)}
-.btn:active{transform:translateY(0)}
-.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 5px 12px #f4813528}
-.btn-primary:hover{background:var(--accent-dark);border-color:var(--accent-dark);box-shadow:0 7px 17px #f4813535}
-.btn-quiet{width:40px;padding:0;color:#7d8491}
-.search-wrap{position:relative;width:min(290px,100%)}
-.search-wrap svg{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:#9aa1ae;pointer-events:none}
-.search{width:100%;height:40px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:0 38px 0 13px;outline:none;font-size:12px;color:var(--ink);transition:border-color .18s,box-shadow .18s}
-.search::placeholder{color:#a2a8b3}
-.search:focus{border-color:#f4ad7e;box-shadow:0 0 0 3px #f4813518}
-.table-wrap{padding:0 26px 14px;min-height:245px;position:relative;transition:background .2s}
-.file-table{width:100%;border-collapse:collapse;text-align:right}
-.file-table thead th{height:48px;color:#a0a6b1;font-size:10px;font-weight:700;border-bottom:1px solid var(--line);letter-spacing:.2px}
-.file-table tbody tr{height:68px;border-bottom:1px solid #f0f1f4;animation:row-in .35s both;transition:background .16s}
-.file-table tbody tr:last-child{border-bottom:0}
-.file-table tbody tr:hover{background:#fcfcfd}
-.file-table tbody tr.is-folder{cursor:pointer}
-.file-table td{font-size:12px;color:#606776;vertical-align:middle}
-.name-cell{display:flex;align-items:center;gap:13px;min-width:0;padding:8px 0}
-.file-icon{width:39px;height:39px;border-radius:11px;background:#f2f4f7;display:grid;place-items:center;color:#707a89;flex:none}
-.file-icon svg{width:19px;height:19px}
-.file-icon.folder{background:var(--accent-soft);color:#df7a36}
-.file-icon.pdf{background:#fff0ee;color:#d65b51}
-.file-icon.image{background:#f0efff;color:#7770ca}
-.file-icon.video{background:#edf4ff;color:#4d84cf}
-.file-icon.archive{background:#f2f3e9;color:#84914d}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 75% -12%,#32271955,transparent 34%),var(--bg);color:var(--text);font-family:inherit}
+button,input{font:inherit}button{cursor:pointer}
+.hidden{display:none!important}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.auth-screen{min-height:100vh;display:grid;place-items:center;padding:26px}
+.auth-card{width:min(470px,100%);background:linear-gradient(145deg,#171c25,#10141b);border:1px solid #34302a;border-radius:26px;padding:34px;box-shadow:0 28px 90px #0008;position:relative;overflow:hidden}
+.auth-card:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.brand{display:flex;align-items:center;gap:12px;direction:ltr;justify-content:flex-end}
+.brand-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#e2c47e,#98713c);display:grid;place-items:center;color:#17130d;box-shadow:0 7px 24px #b18b4a35}
+.brand-mark svg{width:24px;height:24px}
+.brand-name{font-family:Arial,sans-serif;font-size:20px;font-weight:800;letter-spacing:2px;color:#f5f1e7}
+.brand-name span{color:var(--gold)}
+.auth-copy{margin:30px 0 24px}
+.kicker{color:var(--gold);font-size:11px;letter-spacing:2px;font-weight:800}
+.auth-copy h1{font-size:27px;margin:10px 0 9px;letter-spacing:-.5px}
+.auth-copy p{color:var(--muted);font-size:13px;line-height:1.9;margin:0}
+.field{display:grid;gap:8px;margin:14px 0}
+.field label{font-size:12px;color:#c7cbd1}
+.field input{width:100%;height:47px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:#0c1016;color:var(--text);outline:none}
+.field input:focus{border-color:#9e814d;box-shadow:0 0 0 3px #d7b56d18}
+.field small,.hint{color:var(--dim);font-size:11px;line-height:1.7}
+.btn{border:1px solid var(--line);background:#171e28;color:#e8e5dd;border-radius:11px;height:42px;padding:0 15px;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:700;font-size:12px;transition:.18s}
+.btn:hover{border-color:#665536;background:#202834;transform:translateY(-1px)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn-gold{color:#19150d;border:1px solid #d8b875;background:linear-gradient(135deg,#ead49d,#c39b54);box-shadow:0 8px 22px #b58b3b20}
+.btn-gold:hover{background:linear-gradient(135deg,#f2dfaf,#d3ad66);border-color:#f0d79b}
+.btn-quiet{background:transparent}
+.btn-danger{color:#f0aaa4;border-color:#613b3c;background:#2a1a1c}
+.btn-small{height:32px;padding:0 10px;font-size:11px}
+.wide{width:100%;margin-top:10px}
+.auth-footer{border-top:1px solid var(--line);margin-top:25px;padding-top:16px;color:var(--dim);font-size:10px;display:flex;justify-content:space-between;gap:10px}
+.error-text{color:#ef9b94;font-size:12px;min-height:18px;margin-top:9px}
+.app{min-height:100vh;display:grid;grid-template-columns:248px minmax(0,1fr)}
+.sidebar{background:#0d1118;border-left:1px solid #222a35;padding:24px 17px;display:flex;flex-direction:column;min-height:100vh;position:sticky;top:0;height:100vh}
+.sidebar .brand{justify-content:flex-start;padding:0 8px 26px;border-bottom:1px solid var(--line)}
+.sidebar .brand-mark{width:37px;height:37px;border-radius:12px}
+.sidebar .brand-name{font-size:17px}
+.nav-caption{font-size:10px;color:#647080;font-weight:800;letter-spacing:1.5px;padding:24px 12px 9px}
+.nav{display:grid;gap:5px}
+.nav-btn{height:44px;border:1px solid transparent;background:transparent;color:#9aa4b1;border-radius:11px;display:flex;align-items:center;gap:12px;text-align:right;padding:0 13px;font-size:13px}
+.nav-btn svg{width:18px;height:18px;opacity:.85}
+.nav-btn:hover{background:#171e28;color:#eee8da}
+.nav-btn.active{background:linear-gradient(90deg,#6e573025,#d7b56d12);border-color:#66553688;color:var(--gold2)}
+.nav-btn.active svg{color:var(--gold)}
+.sidebar-bottom{margin-top:auto}
+.storage-mini{border:1px solid #302b22;background:linear-gradient(145deg,#1b1b1a,#141820);border-radius:14px;padding:14px;margin:18px 1px}
+.mini-head{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#d7d0c2}
+.mini-head span:last-child{color:var(--gold)}
+.mini-track,.track{height:6px;border-radius:99px;background:#2a313b;overflow:hidden;margin-top:12px}
+.mini-track i,.track i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#9b7940,#eed69b)}
+.mini-sub{font-size:10px;color:#727d8c;margin-top:9px;display:flex;justify-content:space-between}
+.side-foot{display:flex;align-items:center;gap:10px;padding:14px 8px 0;border-top:1px solid var(--line)}
+.avatar{height:34px;width:34px;border-radius:12px;background:#3a3020;color:var(--gold2);display:grid;place-items:center;font-size:13px;font-weight:800}
+.side-user{min-width:0;flex:1}
+.side-user b{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side-user small{display:block;color:var(--dim);font-size:10px;margin-top:3px}
+.main{min-width:0;padding:27px clamp(18px,3vw,42px) 35px;max-width:1600px;width:100%;margin:auto}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:28px}
+.mobile-brand{display:none}
+.top-actions{display:flex;align-items:center;gap:10px}
+.network-pill{display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid #2d4037;border-radius:99px;color:#a3d4ba;font-size:11px;background:#10201870}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px #65c59a18}
+.page-title{font-size:22px;font-weight:800;margin:0}
+.page-subtitle{font-size:12px;color:var(--muted);margin:7px 0 0}
+.user-chip{display:flex;align-items:center;gap:9px;background:#141a23;border:1px solid var(--line);padding:6px 10px 6px 6px;border-radius:99px}
+.user-chip .avatar{width:30px;height:30px;border-radius:50%;font-size:11px}
+.user-chip span{font-size:11px;color:#d9d5ca}
+.view{display:none;animation:fadeUp .28s ease both}
+.view.active{display:block}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:22px;background:radial-gradient(ellipse at 85% 15%,#95743b35,transparent 38%),linear-gradient(115deg,#191b1d,#151b25 66%,#1c1b19);border:1px solid #4a3e2a;border-radius:21px;padding:26px 29px;margin-bottom:19px;overflow:hidden;position:relative}
+.hero:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;border:1px solid #b38f4b22;left:8%;top:-115px;box-shadow:0 0 0 22px #b38f4b08,0 0 0 45px #b38f4b05}
+.hero-copy{position:relative;z-index:1}
+.hero-tag{font-size:10px;color:var(--gold);letter-spacing:1.7px;font-weight:800}
+.hero h2{font-size:23px;margin:10px 0 7px}
+.hero p{font-size:12px;color:#a9b0bb;margin:0;line-height:1.8}
+.hero .btn{position:relative;z-index:1;min-width:145px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:24px 0 13px}
+.section-head h3{font-size:14px;margin:0}
+.section-head p{font-size:11px;color:var(--muted);margin:5px 0 0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.card{background:linear-gradient(145deg,#151b24,#11161e);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}
+.card-label{font-size:11px;color:#a4acb8;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card-icon{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#29251d;color:var(--gold);margin-bottom:15px}
+.card-icon svg{width:18px;height:18px}
+.card-value{font-size:22px;font-weight:800;letter-spacing:.1px;margin-top:10px;direction:ltr;text-align:right}
+.card-note{font-size:10px;color:var(--dim);margin-top:6px}
+.disk-card{grid-column:span 2;padding:19px 20px}
+.disk-line{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.disk-line strong{font-size:13px}
+.disk-line span{font-size:11px;color:var(--muted)}
+.disk-numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.disk-numbers b{display:block;font-size:15px;direction:ltr;text-align:right}
+.disk-numbers small{display:block;font-size:10px;color:var(--dim);margin-top:5px}
+.disk-track{height:9px;border-radius:99px;background:#272f3a;margin-top:17px;overflow:hidden}
+.disk-track i{height:100%;display:block;width:0;background:linear-gradient(90deg,#92713b,#e6c87f);border-radius:99px}
+.space-progress{height:6px;border-radius:99px;background:#2b323d;overflow:hidden;margin-top:13px}
+.space-progress i{height:100%;display:block;background:linear-gradient(90deg,#8e7347,#d7b56d);width:0}
+.quick-actions{display:flex;flex-wrap:wrap;gap:9px}
+.quick-actions .btn{height:39px}
+.files-panel,.spaces-panel{background:#111720;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.files-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.toolbar-group{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.search{height:38px;width:min(240px,48vw);background:#0b1017;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:0 12px;outline:none;font-size:12px}
+.search:focus{border-color:#8f774a}
+.breadcrumb{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:13px 18px;border-bottom:1px solid #202833;color:#8792a1;font-size:11px}
+.breadcrumb button{border:0;background:none;color:#b7bec8;padding:3px;font-size:11px}
+.breadcrumb button:hover{color:var(--gold)}
+.file-list{padding:0 17px 10px}
+.file-head,.file-row{display:grid;grid-template-columns:minmax(220px,1.7fr) .7fr .7fr 100px;align-items:center;gap:12px}
+.file-head{height:39px;color:#748091;font-size:10px;border-bottom:1px solid #252d38}
+.file-row{min-height:64px;border-bottom:1px solid #202833;font-size:11px}
+.file-row:last-child{border-bottom:0}
+.file-row:hover{background:#171f29}
+.file-name{display:flex;align-items:center;gap:11px;min-width:0}
+.file-icon{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:#202936;color:#a9b5c5;flex:none}
+.file-icon.folder{background:#302819;color:#e0bd73}
+.file-icon.image{background:#24233a;color:#b8a5ed}
+.file-icon.video{background:#1d2d3a;color:#8ebce6}
+.file-icon.pdf{background:#3a2426;color:#e59a95}
+.file-icon svg{width:18px;height:18px}
 .file-copy{min-width:0}
-.file-name{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#252a34;font-weight:700;font-size:12px}
-.file-sub{display:block;color:#a2a8b3;font-size:10px;margin-top:5px}
-.kind-tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:#858c99}
-.kind-dot{width:5px;height:5px;border-radius:50%;background:#c0c5cf}
-.row-actions{display:flex;justify-content:flex-end;gap:5px}
-.icon-btn{width:32px;height:32px;border:1px solid transparent;background:transparent;border-radius:8px;color:#969daa;display:grid;place-items:center;transition:all .16s}
-.icon-btn svg{width:16px;height:16px}
-.icon-btn:hover{background:#f2f4f7;color:#3e4653;border-color:#e9ebf0}
-.icon-btn.danger:hover{background:var(--danger-soft);color:var(--danger);border-color:#f8dede}
-.loading-state,.empty-state,.error-state{min-height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:38px 16px;color:var(--muted)}
-.empty-art{width:65px;height:65px;border-radius:19px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin-bottom:17px;animation:float 4s ease-in-out infinite}
-.empty-art svg{width:29px;height:29px}
-.empty-state h3,.error-state h3{font-size:14px;color:#303642;margin:0 0 8px}
-.empty-state p,.error-state p{font-size:12px;line-height:1.8;margin:0 0 16px;color:#9299a5}
-.empty-action{height:35px;font-size:11px}
-.spinner{width:25px;height:25px;border:2px solid #eceef2;border-top-color:var(--accent);border-radius:50%;animation:spin .75s linear infinite;margin-bottom:12px}
-.loading-state span{font-size:11px;color:#9aa1ac}
-.upload-panel{display:none;margin:0 26px 18px;padding:13px 15px;border:1px solid #f5d8c5;border-radius:12px;background:#fffaf6;animation:rise .25s both}
-.upload-panel.visible{display:block}
-.upload-head{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:11px;font-weight:700;color:#5d5149;margin-bottom:9px}
-.upload-meta{font-size:10px;color:#a28b7a;font-weight:400}
-.progress-track{height:4px;background:#f4e7de;border-radius:99px;overflow:hidden}
-.progress-bar{width:0;height:100%;background:linear-gradient(90deg,#f5a06b,var(--accent));border-radius:99px;transition:width .15s}
-.drop-hint{position:absolute;inset:12px;border:2px dashed #f0a16e;border-radius:15px;background:#fffaf6ed;display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px;color:#c96a31;font-size:14px;font-weight:700;z-index:5;pointer-events:none}
-.drop-hint svg{width:30px;height:30px}
-.table-wrap.dragging .drop-hint{display:flex}
-.footer{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:22px 3px 0;color:#a2a8b2;font-size:10px}
-.footer-brand{direction:ltr;letter-spacing:1.2px;font-weight:800}
-.footer-brand b{color:#d77a43}
-.toast-stack{position:fixed;left:22px;bottom:22px;z-index:50;display:flex;flex-direction:column;gap:8px;pointer-events:none}
-.toast{min-width:230px;max-width:min(360px,calc(100vw - 44px));padding:12px 14px;background:#202631;color:#fff;border-radius:11px;box-shadow:0 12px 35px #0c152333;font-size:12px;display:flex;align-items:center;gap:9px;animation:toast-in .28s both}
-.toast svg{width:17px;height:17px;flex:none;color:#74d4a8}
-.toast.error svg{color:#ff9494}
-.modal-backdrop{position:fixed;inset:0;background:#10172272;backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:20px;z-index:60}
-.modal-backdrop.open{display:flex;animation:fade .18s both}
-.modal{width:min(410px,100%);background:#fff;border:1px solid #ffffff80;border-radius:18px;padding:23px;box-shadow:0 24px 80px #10172238;animation:modal-in .24s both}
-.modal-mark{width:42px;height:42px;border-radius:13px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin-bottom:15px}
-.modal-mark svg{width:20px;height:20px}
-.modal h3{font-size:16px;margin:0 0 7px}
-.modal p{font-size:12px;color:var(--muted);line-height:1.8;margin:0 0 18px}
-.modal-input{width:100%;height:43px;border:1px solid var(--line-strong);border-radius:10px;padding:0 12px;outline:none;font-size:12px}
-.modal-input:focus{border-color:#f4ad7e;box-shadow:0 0 0 3px #f4813518}
+.file-copy b{display:block;color:#e5e4df;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.file-copy small{display:block;color:#6e7a89;font-size:9px;margin-top:5px}
+.file-meta{color:#9aa4b1;direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+.file-actions{display:flex;justify-content:flex-end;gap:3px}
+.icon-btn{width:29px;height:29px;border:1px solid transparent;background:transparent;color:#8490a0;border-radius:8px;display:grid;place-items:center}
+.icon-btn:hover{color:var(--gold2);background:#252b35;border-color:#403927}
+.icon-btn svg{width:15px;height:15px}
+.empty{min-height:220px;display:grid;place-items:center;text-align:center;color:#85909e;font-size:12px}
+.empty strong{display:block;color:#d5d4cf;font-size:14px;margin-bottom:7px}
+.upload-status{padding:12px 18px;display:none;border-bottom:1px solid var(--line);background:#151d27}
+.upload-status.show{display:block}
+.upload-top{display:flex;justify-content:space-between;font-size:11px;color:#c9c4b7;margin-bottom:9px}
+.upload-track{height:5px;background:#303743;border-radius:99px;overflow:hidden}
+.upload-track i{height:100%;width:0;display:block;background:var(--gold);transition:width .1s}
+.spaces-grid{padding:17px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.space-card{border:1px solid #2a3340;border-radius:14px;background:linear-gradient(145deg,#171f29,#121820);padding:16px}
+.space-card-top{display:flex;align-items:flex-start;gap:11px}
+.space-avatar{width:39px;height:39px;border-radius:12px;background:#302719;color:var(--gold2);display:grid;place-items:center;font-weight:800}
+.space-info{min-width:0;flex:1}
+.space-info b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.space-info small{display:block;font-size:10px;color:#8a95a4;margin-top:5px}
+.role{font-size:9px;color:var(--gold);border:1px solid #6a5839;border-radius:99px;padding:4px 7px;white-space:nowrap}
+.space-stats{display:flex;justify-content:space-between;gap:10px;margin-top:18px;color:#aab2bd;font-size:10px}
+.space-card .space-progress{margin-top:9px}
+.space-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}
+.lock-state{font-size:10px;color:#aab1ba}
+.modal-backdrop{position:fixed;inset:0;background:#030509c9;backdrop-filter:blur(8px);display:none;place-items:center;padding:18px;z-index:50}
+.modal-backdrop.open{display:grid}
+.modal{width:min(500px,100%);max-height:min(90vh,760px);overflow:auto;background:#141a23;border:1px solid #3b3a34;border-radius:19px;padding:22px;box-shadow:0 30px 100px #000b}
+.modal h3{font-size:17px;margin:0 0 7px}
+.modal p{font-size:11px;color:#8f9aa8;line-height:1.7;margin:0 0 16px}
+.modal .field{margin:12px 0}
+.modal .field input{height:43px}
 .modal-actions{display:flex;justify-content:flex-start;gap:8px;margin-top:18px}
-.btn-danger{color:#fff;background:var(--danger);border-color:var(--danger)}
-.btn-danger:hover{background:#b63f3f;border-color:#b63f3f}
-@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-@keyframes row-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 3px #20a66e12}50%{box-shadow:0 0 0 6px #20a66e08}}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-@keyframes fade{from{opacity:0}to{opacity:1}}
-@keyframes modal-in{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes toast-in{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:translateX(0)}}
-@media(max-width:760px){.shell{padding-top:32px}.page-head{align-items:flex-start;flex-direction:column}.head-note{display:none}.toolbar{align-items:stretch;flex-direction:column}.toolbar-actions{display:grid;grid-template-columns:1fr 1fr}.search-wrap{width:100%}.table-wrap{padding:0 16px 12px}.workspace-top{padding:19px 18px 14px}.toolbar{padding:15px 18px}.upload-panel{margin:0 18px 15px}.file-table thead th:nth-child(2),.file-table tbody td:nth-child(2){display:none}.file-table thead th:nth-child(3),.file-table tbody td:nth-child(3){width:75px}.name-cell{gap:10px}.file-icon{width:35px;height:35px}.file-table tbody tr{height:62px}.footer{padding-inline:2px}}
-@media(max-width:480px){.topbar{height:64px}.topbar-inner,.shell{width:calc(100% - 28px)}.brand-name{font-size:16px}.network-label{display:none}.shell{padding-top:27px}h1{font-size:27px}.page-desc{font-size:12px}.workspace-title{margin-bottom:12px}.toolbar-actions{grid-template-columns:1fr 1fr}.btn{padding-inline:10px}.btn-primary{grid-column:1/-1}.file-table thead th:last-child{width:65px}.file-table td{font-size:11px}.row-actions{gap:0}.file-sub{font-size:9px}.footer{font-size:9px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.check-line{display:flex;align-items:center;gap:9px;color:#abb4c0;font-size:11px;margin:12px 0}
+.check-line input{accent-color:#d7b56d}
+.preview-content{width:min(1000px,95vw);height:min(82vh,760px);background:#0b0e13;border:1px solid #45402f;border-radius:15px;display:grid;place-items:center;overflow:hidden}
+.preview-content img,.preview-content video{max-width:100%;max-height:100%;object-fit:contain}
+.preview-content iframe{width:100%;height:100%;border:0;background:#fff}
+.preview-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.toast-wrap{position:fixed;bottom:18px;left:18px;z-index:80;display:grid;gap:8px}
+.toast{background:#202a35;border:1px solid #3a4654;color:#e8e6df;padding:11px 14px;border-radius:11px;font-size:11px;box-shadow:0 12px 35px #0008;max-width:min(360px,90vw)}
+.toast.bad{border-color:#75413f;color:#f2b0a9}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:1000px){.app{grid-template-columns:215px minmax(0,1fr)}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.disk-card{grid-column:span 2}}
+@media(max-width:760px){.app{display:block}.sidebar{position:sticky;top:0;z-index:20;height:auto;min-height:0;padding:10px 13px;border-left:0;border-bottom:1px solid var(--line)}.sidebar .brand{display:none}.nav-caption,.storage-mini,.side-foot{display:none}.nav{display:flex;overflow:auto;gap:6px}.nav-btn{height:38px;white-space:nowrap;padding:0 12px;font-size:11px}.nav-btn svg{width:15px}.main{padding:19px 14px 28px}.topbar{margin-bottom:20px}.mobile-brand{display:flex;align-items:center;gap:8px;direction:ltr;font:800 14px Arial;letter-spacing:1px}.mobile-brand span{color:var(--gold)}.network-pill{display:none}.hero{padding:21px;align-items:flex-start;flex-direction:column}.hero h2{font-size:20px}.hero .btn{min-width:130px}.file-head{display:none}.file-row{grid-template-columns:minmax(0,1fr) 78px;gap:6px;padding:10px 0}.file-row .file-meta:nth-child(3){display:none}.file-row .file-actions{grid-column:2;grid-row:1}.file-row .file-meta{grid-column:2;grid-row:2;font-size:9px}.file-row .file-name{grid-column:1;grid-row:1 / span 2}.spaces-grid{grid-template-columns:1fr}.files-toolbar{padding:13px}.search{width:100%}.toolbar-group{width:100%}.toolbar-group .search{flex:1}.section-head{align-items:flex-start}}
+@media(max-width:470px){.cards{grid-template-columns:1fr}.disk-card{grid-column:auto}.disk-numbers{gap:4px}.disk-numbers b{font-size:12px}.card-value{font-size:20px}.topbar .page-title{font-size:18px}.user-chip span{display:none}.auth-card{padding:25px}.auth-copy h1{font-size:23px}}
 </style>
 </head>
 <body>
-<header class="topbar">
-  <div class="topbar-inner">
-    <a class="brand" href="/" aria-label="NEXCLOUD">
-      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 7.2 12 3l7 4.2v9.6L12 21l-7-4.2V7.2Z" stroke="#fff" stroke-width="1.5"/><path d="m5.4 7.4 6.6 4 6.6-4M12 11.5V20" stroke="#f48135" stroke-width="1.7" stroke-linecap="round"/></svg></span>
-      <span class="brand-name">NEX<span>CLOUD</span></span>
-    </a>
-    <div class="topbar-right">
-      <span class="network-label">PRIVATE CLOUD / LOCAL NETWORK</span>
-      <span class="status"><i class="status-dot"></i> التخزين متصل</span>
+<section id="authScreen" class="auth-screen">
+  <div class="auth-card">
+    <div class="brand">
+      <div class="brand-name">MOAAZ <span>CLOUD</span></div>
+      <div class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M4 8.1 12 3l8 5.1v7.8L12 21l-8-5.1V8.1Z" stroke="currentColor" stroke-width="1.6"/><path d="m4.4 8.2 7.6 4.7 7.6-4.7M12 13v7.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
     </div>
+    <div class="auth-copy">
+      <div class="kicker">PRIVATE STORAGE SYSTEM</div>
+      <h1 id="authTitle">مساحتك السحابية الخاصة</h1>
+      <p id="authDescription">ملفاتك على الهارد الخاص بك، متاحة بأمان من أجهزتك المتصلة بالشبكة المحلية.</p>
+    </div>
+    <form id="loginForm" class="hidden">
+      <div class="field"><label for="loginUsername">اسم المستخدم</label><input id="loginUsername" autocomplete="username" required placeholder="اكتب اسم المستخدم"></div>
+      <div class="field"><label for="loginPassword">كلمة المرور</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="كلمة المرور"></div>
+      <button class="btn btn-gold wide" type="submit">تسجيل الدخول</button>
+    </form>
+    <form id="setupForm" class="hidden">
+      <div class="field"><label for="adminName">اسم المسؤول</label><input id="adminName" required maxlength="80" placeholder="مثلاً: معاذ"></div>
+      <div class="field"><label for="adminUsername">اسم دخول المسؤول</label><input id="adminUsername" required minlength="3" maxlength="32" autocomplete="username" placeholder="admin"></div>
+      <div class="field"><label for="adminPassword">كلمة مرور المسؤول</label><input id="adminPassword" type="password" required minlength="8" maxlength="120" autocomplete="new-password" placeholder="8 أحرف على الأقل"></div>
+      <button class="btn btn-gold wide" type="submit">تهيئة MOAAZ CLOUD</button>
+      <div class="hint">سيتم حفظ إعدادات المسؤول على الهارد. احتفظ بكلمة المرور.</div>
+    </form>
+    <div id="authError" class="error-text"></div>
+    <div class="auth-footer"><span>LOCAL NETWORK ONLY</span><span>MOAAZ CLOUD · V2</span></div>
   </div>
-</header>
+</section>
 
-<main class="shell">
-  <section class="page-head">
-    <div>
-      <div class="eyebrow">مساحة التخزين الشخصية</div>
-      <h1>كل ملفاتك. في مكان واحد.</h1>
-      <p class="page-desc">مساحتك الخاصة على شبكتك المحلية، لإدارة ملفاتك ومجلداتك بسهولة ومن أي جهاز متصل بالراوتر.</p>
+<div id="app" class="app hidden">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M4 8.1 12 3l8 5.1v7.8L12 21l-8-5.1V8.1Z" stroke="currentColor" stroke-width="1.6"/><path d="m4.4 8.2 7.6 4.7 7.6-4.7M12 13v7.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+      <div class="brand-name">MOAAZ <span>CLOUD</span></div>
     </div>
-    <div class="head-note"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v4m0 10v4M3 12h4m10 0h4M5.64 5.64l2.83 2.83m7.06 7.06 2.83 2.83m0-12.72-2.83 2.83m-7.06 7.06-2.83 2.83" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/></svg> يعمل داخل شبكتك المنزلية</div>
-  </section>
-
-  <section class="workspace" aria-label="مدير الملفات">
-    <div class="workspace-top">
-      <div class="workspace-title">
-        <h2>الملفات والمجلدات</h2>
-        <span class="item-count" id="itemCount">جارٍ القراءة…</span>
+    <div class="nav-caption">WORKSPACE</div>
+    <nav class="nav">
+      <button class="nav-btn active" data-view="dashboard"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.6"/><rect x="13" y="3" width="8" height="5" rx="2" stroke="currentColor" stroke-width="1.6"/><rect x="13" y="10" width="8" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.6"/></svg> نظرة عامة</button>
+      <button class="nav-btn" data-view="files"><svg viewBox="0 0 24 24" fill="none"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h5l2 2h7A1.5 1.5 0 0 1 20.5 9.5v8A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5v-10Z" stroke="currentColor" stroke-width="1.6"/></svg> ملفاتي</button>
+      <button class="nav-btn hidden" id="spacesNav" data-view="spaces"><svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3.2" stroke="currentColor" stroke-width="1.6"/><path d="M3 19c.4-3 2.5-4.7 6-4.7s5.6 1.7 6 4.7M16 5.3a3.2 3.2 0 0 1 0 5.8M17 14.6c2.4.4 3.8 1.8 4 4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> مساحات المستخدمين</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="storage-mini">
+        <div class="mini-head"><span>مساحة الهارد</span><span id="miniPercent">—</span></div>
+        <div class="mini-track"><i id="miniBar"></i></div>
+        <div class="mini-sub"><span id="miniUsed">— مستخدم</span><span id="miniFree">— متاح</span></div>
       </div>
-      <nav class="breadcrumbs" id="breadcrumbs" aria-label="مسار المجلد"><span class="crumb current">الرئيسية</span></nav>
-    </div>
-
-    <div class="toolbar">
-      <div class="toolbar-actions">
-        <button class="btn btn-primary" id="uploadBtn" type="button"><svg viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 16.5v2A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg> رفع ملفات</button>
-        <input id="filePicker" type="file" multiple hidden>
-        <button class="btn" id="folderBtn" type="button"><svg viewBox="0 0 24 24" fill="none"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h5l2 2h7A1.5 1.5 0 0 1 20.5 9.5v8A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5v-10Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 11v5m-2.5-2.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> مجلد جديد</button>
-        <button class="btn btn-quiet" id="refreshBtn" type="button" title="تحديث" aria-label="تحديث"><svg viewBox="0 0 24 24" fill="none"><path d="M20 7v5h-5M4 17v-5h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.1 9A6.5 6.5 0 0 1 17 6.5L20 12M4 12l3 5.5A6.5 6.5 0 0 0 18 15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="side-foot">
+        <div class="avatar" id="sideAvatar">M</div>
+        <div class="side-user"><b id="sideName">المستخدم</b><small id="sideRole">مساحة خاصة</small></div>
+        <button class="icon-btn" id="logoutBtn" title="تسجيل الخروج"><svg viewBox="0 0 24 24" fill="none"><path d="M10 5H5.5A1.5 1.5 0 0 0 4 6.5v11A1.5 1.5 0 0 0 5.5 19H10m4-4 4-3-4-3m4 3H9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
-      <label class="search-wrap"><svg viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><input class="search" id="searchInput" type="search" placeholder="ابحث في هذا المجلد…" autocomplete="off"></label>
     </div>
+  </aside>
 
-    <div class="upload-panel" id="uploadPanel" aria-live="polite">
-      <div class="upload-head"><span id="uploadLabel">جارٍ رفع الملفات</span><span class="upload-meta" id="uploadMeta">0%</span></div>
-      <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
-    </div>
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <div class="mobile-brand">MOAAZ <span>CLOUD</span></div>
+        <h1 class="page-title" id="pageTitle">نظرة عامة</h1>
+        <p class="page-subtitle" id="pageSubtitle">ملخص مساحة التخزين الخاصة بك</p>
+      </div>
+      <div class="top-actions">
+        <div class="network-pill"><i class="dot"></i> متصل على الشبكة المحلية</div>
+        <div class="user-chip"><div class="avatar" id="topAvatar">M</div><span id="topName">المستخدم</span></div>
+      </div>
+    </header>
 
-    <div class="table-wrap" id="tableWrap">
-      <div class="drop-hint"><svg viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 16.5v2A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> أفلت الملفات هنا لرفعها</div>
-      <table class="file-table" id="fileTable">
-        <thead><tr><th style="width:55%">الاسم</th><th>النوع</th><th>الحجم</th><th style="text-align:left">إجراءات</th></tr></thead>
-        <tbody id="fileRows"><tr><td colspan="4"><div class="loading-state"><i class="spinner"></i><span>جارٍ تحميل محتويات التخزين…</span></div></td></tr></tbody>
-      </table>
-    </div>
-  </section>
+    <section class="view active" id="view-dashboard">
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="hero-tag">YOUR PRIVATE CLOUD</div>
+          <h2 id="welcomeTitle">أهلاً بك في مساحتك</h2>
+          <p>إدارة ملفاتك ومجلداتك من مكان واحد، على الهارد الخاص بك.</p>
+        </div>
+        <button class="btn btn-gold" data-go="files">فتح ملفاتي <span>←</span></button>
+      </div>
+      <div class="section-head"><div><h3>حالة التخزين</h3><p>قراءة مباشرة من الهارد المتصل بالراوتر</p></div><button class="btn btn-small btn-quiet" id="refreshStorage">تحديث البيانات ↻</button></div>
+      <div class="cards">
+        <div class="card disk-card">
+          <div class="disk-line"><strong>الهارد المتصل</strong><span id="diskStatus">يتم الفحص…</span></div>
+          <div class="disk-track"><i id="diskBar"></i></div>
+          <div class="disk-numbers">
+            <div><b id="diskUsed">—</b><small>المستخدم</small></div>
+            <div><b id="diskFree">—</b><small>المتاح</small></div>
+            <div><b id="diskTotal">—</b><small>السعة الكلية</small></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7.5h16v11H4zM7 4h10M8 11h8m-8 3h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="card-label">مساحتي المستخدمة</div>
+          <div class="card-value" id="myUsed">—</div><div class="card-note" id="myQuota">جاري حساب المساحة</div>
+          <div class="space-progress"><i id="myQuotaBar"></i></div>
+        </div>
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+          <div class="card-label">نوع الحساب</div>
+          <div class="card-value" id="accountType">—</div><div class="card-note" id="accountHint">مساحة تخزين مستقلة</div>
+        </div>
+      </div>
+      <div class="section-head"><div><h3>اختصارات سريعة</h3><p>ابدأ من هنا</p></div></div>
+      <div class="quick-actions">
+        <button class="btn btn-gold" data-go="files">استعراض الملفات</button>
+        <button class="btn" id="quickUpload">رفع ملفات</button>
+        <button class="btn" id="quickFolder">إنشاء مجلد</button>
+        <button class="btn hidden" id="quickSpaces" data-go="spaces">إدارة المستخدمين</button>
+      </div>
+    </section>
 
-  <footer class="footer"><span>واجهة خاصة بشبكتك المحلية · لا حاجة إلى خدمة سحابية خارجية</span><span class="footer-brand">NEX<b>CLOUD</b> &nbsp;•&nbsp; PERSONAL STORAGE</span></footer>
-</main>
+    <section class="view" id="view-files">
+      <div class="section-head"><div><h3>ملفاتي</h3><p>ملفاتك محفوظة داخل مساحتك الخاصة فقط</p></div><span class="hint" id="fileCount"></span></div>
+      <div class="files-panel">
+        <div class="files-toolbar">
+          <div class="toolbar-group">
+            <button class="btn btn-gold" id="uploadButton">＋ رفع ملفات</button>
+            <input id="fileInput" type="file" multiple hidden>
+            <button class="btn" id="newFolderButton">＋ مجلد جديد</button>
+            <button class="btn btn-quiet" id="reloadFiles">تحديث ↻</button>
+          </div>
+          <input class="search" id="searchFiles" type="search" placeholder="ابحث في المجلد الحالي…">
+        </div>
+        <div class="upload-status" id="uploadStatus"><div class="upload-top"><span id="uploadText">جارٍ الرفع…</span><span id="uploadPercent">0%</span></div><div class="upload-track"><i id="uploadBar"></i></div></div>
+        <div class="breadcrumb" id="breadcrumb"></div>
+        <div class="file-list">
+          <div class="file-head"><span>الاسم</span><span>النوع</span><span>الحجم</span><span>إجراءات</span></div>
+          <div id="fileRows"><div class="empty">جارٍ تحميل الملفات…</div></div>
+        </div>
+      </div>
+    </section>
 
-<div class="toast-stack" id="toastStack" aria-live="polite"></div>
-<div class="modal-backdrop" id="modalBackdrop" role="presentation">
-  <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-mark" id="modalMark"><svg viewBox="0 0 24 24" fill="none"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h5l2 2h7A1.5 1.5 0 0 1 20.5 9.5v8A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5v-10Z" stroke="currentColor" stroke-width="1.6"/></svg></div>
-    <h3 id="modalTitle">مجلد جديد</h3>
-    <p id="modalDescription">اكتب اسمًا واضحًا للمجلد.</p>
-    <input class="modal-input" id="modalInput" type="text" maxlength="180" placeholder="اسم المجلد" autocomplete="off">
-    <div class="modal-actions"><button class="btn btn-primary" id="modalConfirm" type="button">إنشاء المجلد</button><button class="btn" id="modalCancel" type="button">إلغاء</button></div>
-  </section>
+    <section class="view" id="view-spaces">
+      <div class="section-head">
+        <div><h3>مساحات المستخدمين</h3><p>أنشئ مساحة مستقلة وحدد اسمها وسعتها وكلمة مرور اختيارية.</p></div>
+        <button class="btn btn-gold" id="addSpaceButton">＋ إنشاء مساحة</button>
+      </div>
+      <div class="spaces-panel"><div class="spaces-grid" id="spacesGrid"><div class="empty">جارٍ تحميل المساحات…</div></div></div>
+    </section>
+  </main>
 </div>
 
+<div class="modal-backdrop" id="modalBackdrop">
+  <section class="modal" id="modalBox"></section>
+</div>
+<div class="modal-backdrop" id="previewBackdrop">
+  <section style="width:min(1050px,96vw)">
+    <div class="preview-title"><strong id="previewName">معاينة الملف</strong><button class="btn btn-small" id="closePreview">إغلاق</button></div>
+    <div class="preview-content" id="previewContent"></div>
+  </section>
+</div>
+<div class="toast-wrap" id="toastWrap"></div>
+
 <script>
-'use strict';
-let currentPath = '';
-let currentItems = [];
-let modalMode = 'mkdir';
-let pendingDelete = '';
-const $ = id => document.getElementById(id);
-const icons = {
-  folder:'<path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h5l2 2h7A1.5 1.5 0 0 1 20.5 9.5v8A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5v-10Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
-  file:'<path d="M6 3.8h8l4 4V20H6V3.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 4v4h4M9 13h6M9 16.5h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
-  image:'<rect x="3.5" y="4.5" width="17" height="15" rx="2" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="9.5" r="1.5" stroke="currentColor" stroke-width="1.5"/><path d="m5 17 4.5-4 3 2 3.5-4 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',
-  video:'<rect x="3.5" y="5" width="17" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="m10 9 5 3-5 3V9Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>',
-  pdf:'<path d="M6 3.8h8l4 4V20H6V3.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 4v4h4M8.5 14h7M8.5 16.5h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
-  archive:'<path d="M4 7h16v13H4V7Zm-1-3h18v3H3V4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 10h4m-4 3h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
-  download:'<path d="M12 4v11m0 0 4-4m-4 4-4-4M4 18v2h16v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
-  trash:'<path d="M4.5 7h15M10 11v5m4-5v5M6.5 7l.8 13h9.4l.8-13M9 7V4h6v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'
+(function(){
+"use strict";
+var me=null, currentPath="", allItems=[], currentView="dashboard", activeSpace=null;
+var $=function(id){return document.getElementById(id)};
+var api=async function(url,options){
+  options=options||{};
+  options.credentials="same-origin";
+  if(options.body && !(options.body instanceof FormData) && !options.headers){options.headers={"Content-Type":"application/json"}}
+  var response=await fetch(url,options);
+  var data={};
+  try{data=await response.json()}catch(e){}
+  if(!response.ok){throw new Error(data.error||("خطأ في الاتصال: "+response.status))}
+  return data;
 };
-function svg(name){return '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">'+(icons[name]||icons.file)+'</svg>'}
-function escapeHTML(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function formatSize(bytes){if(bytes<1024)return bytes+' B';if(bytes<1048576)return(bytes/1024).toFixed(1)+' KB';if(bytes<1073741824)return(bytes/1048576).toFixed(1)+' MB';return(bytes/1073741824).toFixed(2)+' GB'}
-function fileKind(item){if(item.dir)return{label:'مجلد',icon:'folder',className:'folder'};const ext=(item.name.split('.').pop()||'').toLowerCase();if(['png','jpg','jpeg','gif','webp','svg','bmp','heic'].includes(ext))return{label:'صورة',icon:'image',className:'image'};if(['mp4','mkv','mov','avi','webm'].includes(ext))return{label:'فيديو',icon:'video',className:'video'};if(ext==='pdf')return{label:'PDF',icon:'pdf',className:'pdf'};if(['zip','rar','7z','tar','gz'].includes(ext))return{label:'أرشيف',icon:'archive',className:'archive'};return{label:item.dir?'مجلد':'ملف',icon:'file',className:''}}
-function showToast(message,type='success'){const node=document.createElement('div');node.className='toast'+(type==='error'?' error':'');node.innerHTML=svg(type==='error'?'file':'folder')+'<span>'+escapeHTML(message)+'</span>'; $('toastStack').appendChild(node);setTimeout(()=>{node.style.opacity='0';node.style.transform='translateX(-8px)';setTimeout(()=>node.remove(),220)},3200)}
-async function api(url,options){const response=await fetch(url,options);if(!response.ok){let message='حدث خطأ في الاتصال';try{message=(await response.text())||message}catch(_){}throw new Error(message)}return response}
-function setLoading(){ $('fileRows').innerHTML='<tr><td colspan="4"><div class="loading-state"><i class="spinner"></i><span>جارٍ قراءة محتويات المجلد…</span></div></td></tr>'; }
-function renderBreadcrumbs(){const parts=currentPath?currentPath.split('/').filter(Boolean):[];let html='<button class="crumb '+(!parts.length?'current':'')+'" data-path="" '+(!parts.length?'disabled':'')+'>الرئيسية</button>';let built='';parts.forEach((part,index)=>{built=built?built+'/'+part:part;const last=index===parts.length-1;html+='<span class="crumb-sep">/</span><button class="crumb '+(last?'current':'')+'" data-path="'+escapeHTML(built)+'" '+(last?'disabled':'')+'>'+escapeHTML(part)+'</button>'});$('breadcrumbs').innerHTML=html}
-function renderFiles(){const query=$('searchInput').value.trim().toLocaleLowerCase();const filtered=currentItems.filter(item=>item.name.toLocaleLowerCase().includes(query));const count=currentItems.length;$('itemCount').textContent=count+' عنصر';
- if(!filtered.length){const searching=!!query;$('fileRows').innerHTML='<tr><td colspan="4"><div class="empty-state"><div class="empty-art">'+svg(searching?'file':'folder')+'</div><h3>'+(searching?'لا توجد نتائج مطابقة':'هذا المجلد فارغ حتى الآن')+'</h3><p>'+(searching?'جرّب البحث باسم مختلف.':'ابدأ برفع ملفاتك أو أنشئ مجلدًا جديدًا لتنظيمها.')+'</p>'+(searching?'':'<button class="btn btn-primary empty-action" id="emptyUpload">'+svg('download')+' رفع أول ملف</button>')+'</div></td></tr>';const emptyUpload=$('emptyUpload');if(emptyUpload)emptyUpload.addEventListener('click',()=>$('filePicker').click());return}
- $('fileRows').innerHTML=filtered.map((item,index)=>{const kind=fileKind(item);const fullPath=currentPath?currentPath+'/'+item.name:item.name;return '<tr class="'+(item.dir?'is-folder':'')+'" '+(item.dir?'data-open="'+escapeHTML(fullPath)+'"':'')+' style="animation-delay:'+Math.min(index*25,250)+'ms"><td><div class="name-cell"><span class="file-icon '+kind.className+'">'+svg(kind.icon)+'</span><span class="file-copy"><span class="file-name" title="'+escapeHTML(item.name)+'">'+escapeHTML(item.name)+'</span><span class="file-sub">'+(item.dir?'افتح المجلد لعرض محتوياته':'ملف محفوظ على التخزين المحلي')+'</span></span></div></td><td><span class="kind-tag"><i class="kind-dot"></i>'+kind.label+'</span></td><td>'+ (item.dir?'—':formatSize(item.size))+'</td><td><div class="row-actions">'+(item.dir?'':'<button class="icon-btn" data-action="download" data-name="'+escapeHTML(item.name)+'" title="تنزيل" aria-label="تنزيل">'+svg('download')+'</button>')+'<button class="icon-btn danger" data-action="delete" data-name="'+escapeHTML(item.name)+'" title="حذف" aria-label="حذف">'+svg('trash')+'</button></div></td></tr>'}).join('')}
-async function loadFiles(){setLoading();renderBreadcrumbs();try{const response=await api('/api/list?path='+encodeURIComponent(currentPath));const data=await response.json();currentItems=Array.isArray(data.items)?data.items:[];renderFiles()}catch(error){$('itemCount').textContent='تعذر التحميل';$('fileRows').innerHTML='<tr><td colspan="4"><div class="error-state"><div class="empty-art">'+svg('file')+'</div><h3>لم نتمكن من قراءة المجلد</h3><p>'+escapeHTML(error.message)+'</p><button class="btn empty-action" id="retryBtn">إعادة المحاولة</button></div></td></tr>';$('retryBtn').addEventListener('click',loadFiles)}}
-function openFolder(path){currentPath=path;$('searchInput').value='';loadFiles()}
-function downloadFile(name){const path=currentPath?currentPath+'/'+name:name;window.location.href='/api/file?path='+encodeURIComponent(path)}
-function openModal(mode,value=''){modalMode=mode;pendingDelete=value;const isDelete=mode==='delete';$('modalMark').innerHTML=svg(isDelete?'trash':'folder');$('modalTitle').textContent=isDelete?'تأكيد حذف العنصر':'إنشاء مجلد جديد';$('modalDescription').textContent=isDelete?'سيتم حذف «'+value+'» من وحدة التخزين. لا يمكن التراجع عن هذه الخطوة.':'اكتب اسمًا واضحًا للمجلد الجديد داخل المسار الحالي.';$('modalInput').style.display=isDelete?'none':'block';$('modalInput').value='';$('modalInput').placeholder='مثال: الصور';$('modalConfirm').textContent=isDelete?'حذف نهائي':'إنشاء المجلد';$('modalConfirm').className='btn '+(isDelete?'btn-danger':'btn-primary');$('modalBackdrop').classList.add('open');if(!isDelete)setTimeout(()=>$('modalInput').focus(),80)}
-function closeModal(){$('modalBackdrop').classList.remove('open')}
-async function confirmModal(){if(modalMode==='mkdir'){const name=$('modalInput').value.trim();if(!name){$('modalInput').focus();return}try{await api('/api/mkdir',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({path:currentPath,name})});closeModal();showToast('تم إنشاء المجلد بنجاح');await loadFiles()}catch(error){showToast(error.message,'error')}}else{const path=currentPath?currentPath+'/'+pendingDelete:pendingDelete;try{await api('/api/delete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({path})});closeModal();showToast('تم حذف العنصر');await loadFiles()}catch(error){showToast(error.message,'error')}}}
-function uploadOne(file,index,total){return new Promise((resolve,reject)=>{const form=new FormData();form.append('path',currentPath);form.append('file',file);const xhr=new XMLHttpRequest();xhr.open('POST','/api/upload');xhr.upload.onprogress=event=>{if(event.lengthComputable){const each=event.loaded/event.total;const overall=((index+each)/total)*100;updateUpload(file.name,overall,index+1,total)}};xhr.onload=()=>{if(xhr.status>=200&&xhr.status<300)resolve();else reject(new Error(xhr.responseText||'تعذر رفع الملف'))};xhr.onerror=()=>reject(new Error('انقطع الاتصال أثناء الرفع'));xhr.send(form)})}
-function updateUpload(name,percent,index,total){$('uploadPanel').classList.add('visible');$('uploadLabel').textContent='جارٍ رفع '+name;$('uploadMeta').textContent=index+' من '+total+' · '+Math.min(100,Math.round(percent))+'%';$('progressBar').style.width=Math.min(100,percent)+'%'}
-async function uploadFiles(files){const list=Array.from(files||[]);if(!list.length)return;$('filePicker').value='';$('uploadPanel').classList.add('visible');$('progressBar').style.width='0%';let completed=0;for(let i=0;i<list.length;i++){try{await uploadOne(list[i],i,list.length);completed++}catch(error){showToast('فشل رفع '+list[i].name+': '+error.message,'error');break}}$('uploadLabel').textContent='اكتمل الرفع';$('uploadMeta').textContent=completed+' من '+list.length+' ملفات';$('progressBar').style.width=(completed/list.length*100)+'%';if(completed)showToast('تم رفع '+completed+' ملف بنجاح');await loadFiles();setTimeout(()=>$('uploadPanel').classList.remove('visible'),2400)}
-$('uploadBtn').addEventListener('click',()=>$('filePicker').click());$('filePicker').addEventListener('change',event=>uploadFiles(event.target.files));$('folderBtn').addEventListener('click',()=>openModal('mkdir'));$('refreshBtn').addEventListener('click',loadFiles);$('searchInput').addEventListener('input',renderFiles);$('modalCancel').addEventListener('click',closeModal);$('modalConfirm').addEventListener('click',confirmModal);$('modalBackdrop').addEventListener('click',event=>{if(event.target===$('modalBackdrop'))closeModal()});$('modalInput').addEventListener('keydown',event=>{if(event.key==='Enter')confirmModal();if(event.key==='Escape')closeModal()});
-$('breadcrumbs').addEventListener('click',event=>{const button=event.target.closest('[data-path]');if(button&&!button.disabled)openFolder(button.dataset.path)});
-$('fileRows').addEventListener('click',event=>{const action=event.target.closest('[data-action]');if(action){event.stopPropagation();if(action.dataset.action==='download')downloadFile(action.dataset.name);if(action.dataset.action==='delete')openModal('delete',action.dataset.name);return}const row=event.target.closest('[data-open]');if(row)openFolder(row.dataset.open)});
-const tableWrap=$('tableWrap');let dragDepth=0;tableWrap.addEventListener('dragenter',event=>{event.preventDefault();dragDepth++;tableWrap.classList.add('dragging')});tableWrap.addEventListener('dragover',event=>event.preventDefault());tableWrap.addEventListener('dragleave',event=>{event.preventDefault();dragDepth--;if(dragDepth<=0){dragDepth=0;tableWrap.classList.remove('dragging')}});tableWrap.addEventListener('drop',event=>{event.preventDefault();dragDepth=0;tableWrap.classList.remove('dragging');uploadFiles(event.dataTransfer.files)});
-loadFiles();
+var esc=function(value){return String(value==null?"":value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+var fmt=function(bytes){
+  bytes=Number(bytes)||0;
+  if(bytes<1024)return bytes+" B";
+  var units=["KB","MB","GB","TB","PB"],i=-1;
+  do{bytes/=1024;i++}while(bytes>=1024&&i<units.length-1);
+  return bytes.toFixed(bytes>=100?0:bytes>=10?1:2)+" "+units[i];
+};
+var percent=function(used,total){if(!total||total<=0)return 0;return Math.max(0,Math.min(100,(used/total)*100))};
+var toast=function(message,bad){
+  var node=document.createElement("div");node.className="toast"+(bad?" bad":"");node.textContent=message;
+  $("toastWrap").appendChild(node);setTimeout(function(){node.remove()},3500);
+};
+var showAuth=function(mode,error){
+  $("authScreen").classList.remove("hidden");$("app").classList.add("hidden");
+  $("loginForm").classList.toggle("hidden",mode!=="login");
+  $("setupForm").classList.toggle("hidden",mode!=="setup");
+  $("authTitle").textContent=mode==="setup"?"أنشئ حساب المسؤول":"مرحباً بعودتك";
+  $("authDescription").textContent=mode==="setup"?"هذه أول مرة يتم فيها تشغيل MOAAZ CLOUD. أنشئ حساب المسؤول لتبدأ إدارة التخزين.":"سجّل الدخول للوصول إلى مساحة التخزين الخاصة بك.";
+  $("authError").textContent=error||"";
+};
+var showApp=function(user){
+  me=user;$("authScreen").classList.add("hidden");$("app").classList.remove("hidden");
+  var initial=(user.name||user.username||"M").trim().charAt(0).toUpperCase();
+  $("sideAvatar").textContent=initial;$("topAvatar").textContent=initial;
+  $("sideName").textContent=user.name;$("topName").textContent=user.name;
+  $("sideRole").textContent=user.admin?"مسؤول النظام":"مساحة مستخدم";
+  $("welcomeTitle").textContent="أهلاً بك، "+user.name;
+  $("accountType").textContent=user.admin?"مسؤول":"مستخدم";
+  $("accountHint").textContent=user.admin?"إدارة النظام والمساحات":"مساحتك مستقلة عن باقي المستخدمين";
+  $("spacesNav").classList.toggle("hidden",!user.admin);
+  $("quickSpaces").classList.toggle("hidden",!user.admin);
+  switchView("dashboard");refreshStorage();loadFiles();
+};
+var boot=async function(){
+  try{
+    var data=await api("/api/me");
+    if(data.setupRequired){showAuth("setup");return}
+    showApp(data);
+  }catch(err){
+    if(err.message.indexOf("سجّل الدخول")>=0||err.message.indexOf("انتهت الجلسة")>=0||err.message.indexOf("401")>=0){showAuth("login");return}
+    showAuth("login",err.message);
+  }
+};
+var switchView=function(view){
+  if(view==="spaces"&&(!me||!me.admin)){view="dashboard"}
+  currentView=view;
+  document.querySelectorAll(".view").forEach(function(node){node.classList.toggle("active",node.id==="view-"+view)});
+  document.querySelectorAll(".nav-btn").forEach(function(node){node.classList.toggle("active",node.dataset.view===view)});
+  var titles={dashboard:["نظرة عامة","ملخص مساحة التخزين الخاصة بك"],files:["ملفاتي","استعراض ورفع وتنظيم الملفات"],spaces:["مساحات المستخدمين","إدارة الحسابات والسعات المخصصة"]};
+  $("pageTitle").textContent=titles[view][0];$("pageSubtitle").textContent=titles[view][1];
+  if(view==="files")loadFiles();
+  if(view==="spaces")loadSpaces();
+};
+var refreshStorage=async function(){
+  try{
+    var d=await api("/api/storage");
+    $("diskStatus").textContent="الهارد متصل";
+    $("diskUsed").textContent=fmt(d.usedBytes);$("diskFree").textContent=fmt(d.availableBytes);$("diskTotal").textContent=fmt(d.totalBytes);
+    $("diskBar").style.width=percent(d.usedBytes,d.totalBytes)+"%";
+    $("miniPercent").textContent=percent(d.usedBytes,d.totalBytes).toFixed(1)+"%";
+    $("miniBar").style.width=percent(d.usedBytes,d.totalBytes)+"%";
+    $("miniUsed").textContent=fmt(d.usedBytes)+" مستخدم";$("miniFree").textContent=fmt(d.availableBytes)+" متاح";
+    $("myUsed").textContent=fmt(d.spaceUsedBytes);
+    if(d.quotaBytes>0){
+      $("myQuota").textContent=fmt(d.quotaBytes)+" الحد المخصص";
+      $("myQuotaBar").style.width=percent(d.spaceUsedBytes,d.quotaBytes)+"%";
+    }else{$("myQuota").textContent="بدون حد مخصص";$("myQuotaBar").style.width="0%"}
+  }catch(err){$("diskStatus").textContent="تعذر قراءة الهارد";toast(err.message,true)}
+};
+var kindOf=function(item){
+  if(item.dir)return "folder";
+  var ext=item.name.toLowerCase().split(".").pop();
+  if(["jpg","jpeg","png","gif","webp","bmp","svg"].indexOf(ext)>=0)return "image";
+  if(["mp4","webm","mov","m4v","ogv"].indexOf(ext)>=0)return "video";
+  if(ext==="pdf")return "pdf";
+  return "file";
+};
+var iconSvg=function(kind){
+  if(kind==="folder")return '<svg viewBox="0 0 24 24" fill="none"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h5l2 2h7A1.5 1.5 0 0 1 20.5 9.5v8A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5v-10Z" stroke="currentColor" stroke-width="1.6"/></svg>';
+  if(kind==="image")return '<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2.5" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10" r="2" stroke="currentColor" stroke-width="1.5"/><path d="m4 17 5-4 3 2 3-3 5 5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+  if(kind==="video")return '<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.6"/><path d="m10 9 5 3-5 3V9Z" fill="currentColor"/></svg>';
+  if(kind==="pdf")return '<svg viewBox="0 0 24 24" fill="none"><path d="M6 3.5h8l4 4V20H6V3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 3.5V8h4M8.5 15.5h7M8.5 12h7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
+  return '<svg viewBox="0 0 24 24" fill="none"><path d="M6 3.5h8l4 4V20H6V3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 3.5V8h4" stroke="currentColor" stroke-width="1.5"/></svg>';
+};
+var joinPath=function(path,name){return path?path+"/"+name:name};
+var fileUrl=function(path){return "/api/file?path="+encodeURIComponent(path)};
+var loadFiles=async function(){
+  try{
+    var data=await api("/api/list?path="+encodeURIComponent(currentPath));
+    allItems=data.items||[];renderFiles();
+  }catch(err){$("fileRows").innerHTML='<div class="empty"><div><strong>تعذر عرض الملفات</strong>'+esc(err.message)+'</div></div>'}
+};
+var renderFiles=function(){
+  var search=$("searchFiles").value.trim().toLowerCase();
+  var items=allItems.filter(function(x){return x.name.toLowerCase().indexOf(search)>=0});
+  $("fileCount").textContent=items.length+" عنصر";
+  var crumbs=currentPath?currentPath.split("/").filter(Boolean):[];
+  var html='<button data-crumb="-1">الرئيسية</button>';
+  var acc="";
+  crumbs.forEach(function(part,index){acc=acc?acc+"/"+part:part;html+='<span>›</span><button data-crumb="'+index+'">'+esc(part)+'</button>'});
+  $("breadcrumb").innerHTML=html;
+  if(!items.length){$("fileRows").innerHTML='<div class="empty"><div><strong>لا توجد ملفات هنا</strong>ابدأ برفع ملف أو أنشئ مجلداً جديداً.</div></div>';return}
+  var rows=items.map(function(item){
+    var kind=kindOf(item),path=joinPath(currentPath,item.name);
+    var type=item.dir?"مجلد":kind==="image"?"صورة":kind==="video"?"فيديو":kind==="pdf"?"PDF":"ملف";
+    var modified=item.modified?new Date(item.modified*1000).toLocaleDateString("ar-EG"):"";
+    return '<div class="file-row"><div class="file-name"><div class="file-icon '+kind+'">'+iconSvg(kind)+'</div><div class="file-copy"><b title="'+esc(item.name)+'">'+esc(item.name)+'</b><small>'+esc(modified)+'</small></div></div><div class="file-meta" style="direction:rtl">'+type+'</div><div class="file-meta">'+(item.dir?"—":fmt(item.size))+'</div><div class="file-actions">'+(item.dir?'<button class="icon-btn" data-action="open" data-path="'+esc(path)+'" title="فتح">↪</button>':'<button class="icon-btn" data-action="preview" data-path="'+esc(path)+'" data-name="'+esc(item.name)+'" title="معاينة">◉</button><a class="icon-btn" href="'+fileUrl(path)+'" download="'+esc(item.name)+'" title="تحميل">↓</a>')+'<button class="icon-btn" data-action="rename" data-path="'+esc(path)+'" data-name="'+esc(item.name)+'" title="إعادة تسمية">✎</button><button class="icon-btn" data-action="delete" data-path="'+esc(path)+'" data-name="'+esc(item.name)+'" title="حذف">×</button></div></div>';
+  }).join("");
+  $("fileRows").innerHTML=rows;
+};
+var openModal=function(html){$("modalBox").innerHTML=html;$("modalBackdrop").classList.add("open")};
+var closeModal=function(){$("modalBackdrop").classList.remove("open");$("modalBox").innerHTML=""};
+var promptFolder=function(){
+  openModal('<h3>إنشاء مجلد جديد</h3><p>سيتم إنشاء المجلد داخل المسار الحالي.</p><form id="folderForm"><div class="field"><label>اسم المجلد</label><input id="folderName" maxlength="120" required placeholder="مثلاً: الصور"></div><div class="modal-actions"><button class="btn btn-gold" type="submit">إنشاء المجلد</button><button class="btn" type="button" id="cancelModal">إلغاء</button></div></form>');
+  $("cancelModal").onclick=closeModal;
+  $("folderForm").onsubmit=async function(event){event.preventDefault();try{await api("/api/mkdir",{method:"POST",body:JSON.stringify({path:currentPath,name:$("folderName").value})});closeModal();toast("تم إنشاء المجلد");loadFiles();refreshStorage()}catch(err){toast(err.message,true)}};
+};
+var promptRename=function(path,name){
+  openModal('<h3>إعادة تسمية</h3><p>اكتب الاسم الجديد للعنصر.</p><form id="renameForm"><div class="field"><label>الاسم الجديد</label><input id="renameName" maxlength="180" required value="'+esc(name)+'"></div><div class="modal-actions"><button class="btn btn-gold" type="submit">حفظ الاسم</button><button class="btn" type="button" id="cancelModal">إلغاء</button></div></form>');
+  $("cancelModal").onclick=closeModal;
+  $("renameForm").onsubmit=async function(event){event.preventDefault();try{await api("/api/rename",{method:"POST",body:JSON.stringify({path:path,name:$("renameName").value})});closeModal();toast("تم تغيير الاسم");loadFiles()}catch(err){toast(err.message,true)}};
+};
+var previewFile=function(path,name){
+  var ext=name.toLowerCase().split(".").pop(),url=fileUrl(path),html="";
+  $("previewName").textContent=name;
+  if(["jpg","jpeg","png","gif","webp","bmp","svg"].indexOf(ext)>=0)html='<img alt="'+esc(name)+'" src="'+url+'">';
+  else if(["mp4","webm","mov","m4v","ogv"].indexOf(ext)>=0)html='<video controls autoplay src="'+url+'"></video>';
+  else if(ext==="pdf")html='<iframe title="'+esc(name)+'" src="'+url+'"></iframe>';
+  else{window.open(url,"_blank");return}
+  $("previewContent").innerHTML=html;$("previewBackdrop").classList.add("open");
+};
+var showUpload=function(files){
+  if(!files||!files.length)return;
+  var form=new FormData();form.append("path",currentPath);
+  for(var i=0;i<files.length;i++)form.append("file",files[i],files[i].name);
+  $("uploadStatus").classList.add("show");$("uploadText").textContent="جارٍ رفع "+files.length+" ملف";$("uploadPercent").textContent="0%";$("uploadBar").style.width="0%";
+  var xhr=new XMLHttpRequest();xhr.open("POST","/api/upload");xhr.withCredentials=true;
+  xhr.upload.onprogress=function(event){if(event.lengthComputable){var pct=Math.round(event.loaded/event.total*100);$("uploadPercent").textContent=pct+"%";$("uploadBar").style.width=pct+"%"}};
+  xhr.onload=function(){
+    var data={};try{data=JSON.parse(xhr.responseText)}catch(e){}
+    if(xhr.status>=200&&xhr.status<300){toast("تم رفع الملفات بنجاح");$("uploadText").textContent="اكتمل الرفع";$("uploadPercent").textContent="100%";loadFiles();refreshStorage()}
+    else{toast(data.error||"فشل رفع الملفات",true);$("uploadText").textContent="تعذر إكمال الرفع"}
+    setTimeout(function(){$("uploadStatus").classList.remove("show")},2600);
+  };
+  xhr.onerror=function(){toast("انقطع الاتصال أثناء الرفع",true);$("uploadStatus").classList.remove("show")};
+  xhr.send(form);
+};
+var loadSpaces=async function(){
+  try{
+    var data=await api("/api/spaces");
+    if(!data.spaces.length){$("spacesGrid").innerHTML='<div class="empty">لا توجد مساحات مستخدمين بعد.</div>';return}
+    $("spacesGrid").innerHTML=data.spaces.map(function(space){
+      var p=space.quotaBytes?percent(space.usedBytes,space.quotaBytes):0;
+      return '<article class="space-card"><div class="space-card-top"><div class="space-avatar">'+esc((space.name||"U").charAt(0))+'</div><div class="space-info"><b>'+esc(space.name)+'</b><small>@'+esc(space.username)+'</small></div><span class="role">'+(space.admin?"مسؤول":"مستخدم")+'</span></div><div class="space-stats"><span>المستخدم: '+fmt(space.usedBytes)+'</span><span>'+(space.quotaBytes?fmt(space.quotaBytes):"غير محدود")+'</span></div><div class="space-progress"><i style="width:'+p+'%"></i></div><div class="space-actions"><span class="lock-state">'+(space.hasPassword?"◈ محمية بكلمة مرور":"○ بدون كلمة مرور")+'</span><button class="btn btn-small" data-edit-space="'+esc(space.id)+'">إدارة المساحة</button></div></article>';
+    }).join("");
+    window._spaceList=data.spaces;
+  }catch(err){$("spacesGrid").innerHTML='<div class="empty">'+esc(err.message)+'</div>'}
+};
+var createSpaceModal=function(){
+  openModal('<h3>إنشاء مساحة مستخدم</h3><p>لكل مستخدم مجلد مستقل لا يمكنه استعراض ملفات الحسابات الأخرى.</p><form id="spaceForm"><div class="field"><label>اسم المساحة / المستخدم</label><input id="spaceName" maxlength="80" required placeholder="مثلاً: أحمد"></div><div class="field"><label>اسم الدخول</label><input id="spaceUsername" minlength="3" maxlength="32" required placeholder="ahmed"></div><div class="field"><label>كلمة المرور <span class="hint">(اختيارية)</span></label><input id="spacePassword" type="password" maxlength="120" placeholder="اتركها فارغة للدخول بدون كلمة مرور"></div><div class="field"><label>المساحة المخصصة بالميجابايت</label><input id="spaceQuota" type="number" min="0" max="100000000" value="10240" required><small>اكتب 0 للسماح باستخدام المساحة المتاحة دون حد مخصص.</small></div><div class="modal-actions"><button class="btn btn-gold" type="submit">إنشاء المساحة</button><button class="btn" type="button" id="cancelModal">إلغاء</button></div></form>');
+  $("cancelModal").onclick=closeModal;
+  $("spaceForm").onsubmit=async function(event){event.preventDefault();try{await api("/api/spaces",{method:"POST",body:JSON.stringify({name:$("spaceName").value,username:$("spaceUsername").value,password:$("spacePassword").value,quotaMB:Number($("spaceQuota").value)})});closeModal();toast("تم إنشاء مساحة المستخدم");loadSpaces()}catch(err){toast(err.message,true)}};
+};
+var editSpaceModal=function(id){
+  var space=(window._spaceList||[]).find(function(x){return x.id===id});if(!space)return;
+  var quota=space.quotaBytes?Math.round(space.quotaBytes/1048576):0;
+  openModal('<h3>إدارة مساحة '+esc(space.name)+'</h3><p>يمكنك تغيير الاسم والحد المخصص أو تعيين كلمة مرور جديدة. اترك خيار كلمة المرور غير محدد للاحتفاظ بالإعداد الحالي.</p><form id="editSpaceForm"><div class="field"><label>اسم المساحة</label><input id="editSpaceName" maxlength="80" required value="'+esc(space.name)+'"></div><div class="field"><label>المساحة المخصصة بالميجابايت</label><input id="editSpaceQuota" type="number" min="0" max="100000000" required value="'+quota+'"><small>0 = دون حد مخصص.</small></div><label class="check-line"><input id="changePassword" type="checkbox"> تحديث كلمة المرور أو إزالتها</label><div class="field"><label>كلمة المرور الجديدة</label><input id="editSpacePassword" type="password" maxlength="120" placeholder="فارغة = إزالة كلمة المرور عند تفعيل الخيار"></div><div class="modal-actions"><button class="btn btn-gold" type="submit">حفظ التغييرات</button><button class="btn" type="button" id="cancelModal">إلغاء</button></div></form>');
+  $("cancelModal").onclick=closeModal;
+  $("editSpaceForm").onsubmit=async function(event){event.preventDefault();try{await api("/api/spaces/update",{method:"POST",body:JSON.stringify({id:id,name:$("editSpaceName").value,quotaMB:Number($("editSpaceQuota").value),setPassword:$("changePassword").checked,password:$("editSpacePassword").value})});closeModal();toast("تم تحديث المساحة");loadSpaces()}catch(err){toast(err.message,true)}};
+};
+document.querySelectorAll(".nav-btn").forEach(function(button){button.addEventListener("click",function(){switchView(button.dataset.view)})});
+document.querySelectorAll("[data-go]").forEach(function(button){button.addEventListener("click",function(){switchView(button.dataset.go)})});
+$("loginForm").onsubmit=async function(event){event.preventDefault();$("authError").textContent="";try{await api("/api/login",{method:"POST",body:JSON.stringify({username:$("loginUsername").value,password:$("loginPassword").value})});await boot()}catch(err){$("authError").textContent=err.message}};
+$("setupForm").onsubmit=async function(event){event.preventDefault();$("authError").textContent="";try{await api("/api/setup",{method:"POST",body:JSON.stringify({name:$("adminName").value,username:$("adminUsername").value,password:$("adminPassword").value})});await boot()}catch(err){$("authError").textContent=err.message}};
+$("logoutBtn").onclick=async function(){try{await api("/api/logout",{method:"POST"});me=null;showAuth("login")}catch(err){toast(err.message,true)}};
+$("refreshStorage").onclick=refreshStorage;
+$("reloadFiles").onclick=loadFiles;
+$("fileRows").addEventListener("click",function(event){
+  var button=event.target.closest("[data-action]");if(!button)return;
+  var action=button.dataset.action,path=button.dataset.path,name=button.dataset.name;
+  if(action==="open"){currentPath=path;loadFiles()}
+  if(action==="preview")previewFile(path,name);
+  if(action==="rename")promptRename(path,name);
+  if(action==="delete"){if(confirm("حذف "+name+"؟ لا يمكن التراجع عن هذا الإجراء.")){api("/api/delete",{method:"POST",body:JSON.stringify({path:path})}).then(function(){toast("تم الحذف");loadFiles();refreshStorage()}).catch(function(err){toast(err.message,true)})}}
+});
+$("breadcrumb").addEventListener("click",function(event){
+  var button=event.target.closest("[data-crumb]");if(!button)return;
+  var index=Number(button.dataset.crumb),parts=currentPath?currentPath.split("/"):[];currentPath=index<0?"":parts.slice(0,index+1).join("/");loadFiles();
+});
+$("searchFiles").addEventListener("input",renderFiles);
+$("uploadButton").onclick=function(){$("fileInput").click()};
+$("fileInput").onchange=function(){showUpload(this.files);this.value=""};
+$("newFolderButton").onclick=promptFolder;
+$("quickFolder").onclick=function(){switchView("files");promptFolder()};
+$("quickUpload").onclick=function(){switchView("files");$("fileInput").click()};
+$("addSpaceButton").onclick=createSpaceModal;
+$("spacesGrid").addEventListener("click",function(event){var button=event.target.closest("[data-edit-space]");if(button)editSpaceModal(button.dataset.editSpace)});
+$("closePreview").onclick=function(){$("previewBackdrop").classList.remove("open");$("previewContent").innerHTML=""};
+$("previewBackdrop").addEventListener("click",function(event){if(event.target===$("previewBackdrop")){$("previewBackdrop").classList.remove("open");$("previewContent").innerHTML=""}});
+$("modalBackdrop").addEventListener("click",function(event){if(event.target===$("modalBackdrop"))closeModal()});
+document.addEventListener("keydown",function(event){if(event.key==="Escape"){closeModal();$("previewBackdrop").classList.remove("open");$("previewContent").innerHTML=""}});
+boot();
+})();
 </script>
 </body>
 </html>
