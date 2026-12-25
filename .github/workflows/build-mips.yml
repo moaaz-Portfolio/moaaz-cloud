@@ -22,6 +22,19 @@ jobs:
           CGO_ENABLED: '0'
           GOMAXPROCS: '1'
         run: go build -p 1 -trimpath -ldflags="-s -w" -o moaaz-cloud-mips .
+      - name: Validate embedded UI JavaScript
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          html = Path("index.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script>([\\s\\S]*?)</script>", html)
+          if not scripts:
+              raise SystemExit("No inline UI script found")
+          Path("/tmp/moaaz-cloud-ui.js").write_text("\\n".join(scripts), encoding="utf-8")
+          print("Validated extraction of", len(scripts), "inline script block(s)")
+          PY
+          node --check /tmp/moaaz-cloud-ui.js
       - name: Verify MIPS ELF and checksum
         run: |
           file moaaz-cloud-mips
