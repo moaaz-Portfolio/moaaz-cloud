@@ -29,6 +29,7 @@ var indexHTML []byte
 
 const (
 	rootDir       = "/mnt/usb2_1"
+	publicDir     = "/mnt/usb2_1/public"
 	metaDir       = "/mnt/usb2_1/.moaaz-cloud"
 	usersDir      = "/mnt/usb2_1/users"
 	stateFile     = "/mnt/usb2_1/.moaaz-cloud/state.json"
@@ -44,12 +45,28 @@ type Space struct {
 	PasswordHash string `json:"passwordHash,omitempty"`
 	QuotaBytes   int64  `json:"quotaBytes"`
 	Admin        bool   `json:"admin"`
+	Owner        bool   `json:"owner,omitempty"`
+	Guest        bool   `json:"guest,omitempty"`
+	CanUpload    bool   `json:"canUpload"`
+	CanDelete    bool   `json:"canDelete"`
+	CanRename    bool   `json:"canRename"`
+	CanShare     bool   `json:"canShare"`
 	CreatedAt    int64  `json:"createdAt"`
 }
 
+type ResetRequest struct {
+	ID        string `json:"id"`
+	SpaceID   string `json:"spaceId"`
+	CreatedAt int64  `json:"createdAt"`
+	Status    string `json:"status"`
+	TokenHash string `json:"tokenHash,omitempty"`
+	ExpiresAt int64  `json:"expiresAt,omitempty"`
+}
+
 type CloudState struct {
-	Version int     `json:"version"`
-	Spaces  []Space `json:"spaces"`
+	Version       int            `json:"version"`
+	Spaces        []Space        `json:"spaces"`
+	ResetRequests []ResetRequest `json:"resetRequests,omitempty"`
 }
 
 type Session struct {
@@ -72,6 +89,11 @@ type SpaceSummary struct {
 	UsedBytes   int64  `json:"usedBytes"`
 	HasPassword bool   `json:"hasPassword"`
 	Admin       bool   `json:"admin"`
+	Owner       bool   `json:"owner"`
+	CanUpload   bool   `json:"canUpload"`
+	CanDelete   bool   `json:"canDelete"`
+	CanRename   bool   `json:"canRename"`
+	CanShare    bool   `json:"canShare"`
 	CreatedAt   int64  `json:"createdAt"`
 }
 
@@ -158,38 +180,46 @@ func saveStateLocked() error {
 }
 
 func loadState() error {
-	if err := os.MkdirAll(metaDir, 0700); err != nil {
-		return err
-	}
-	if err := os.MkdirAll(usersDir, 0777); err != nil {
-		return err
-	}
+	if err := os.MkdirAll(metaDir, 0700); err != nil { return err }
+	if err := os.MkdirAll(usersDir, 0777); err != nil { return err }
+	if err := os.MkdirAll(publicDir, 0777); err != nil { return err }
 	data, err := os.ReadFile(stateFile)
-	if err != nil {
-		if os.IsNotExist(err) {
-			return nil
-		}
-		return err
-	}
+	if err != nil { if os.IsNotExist(err) { return nil }; return err }
 	var loaded CloudState
-	if err := json.Unmarshal(data, &loaded); err != nil {
-		return fmt.Errorf("cannot read cloud state: %w", err)
+	if err := json.Unmarshal(data, &loaded); err != nil { return fmt.Errorf("cannot read cloud state: %w", err) }
+	if loaded.Version != 1 && loaded.Version != 2 { return errors.New("unsupported cloud state version") }
+	migrating := loaded.Version == 1
+	if loaded.Spaces == nil { loaded.Spaces = []Space{} }
+	if loaded.ResetRequests == nil { loaded.ResetRequests = []ResetRequest{} }
+	hasOwner := false
+	for i := range loaded.Spaces { if loaded.Spaces[i].Owner { hasOwner = true } }
+	if !hasOwner {
+		for i := range loaded.Spaces {
+			if loaded.Spaces[i].Admin { loaded.Spaces[i].Owner = true; hasOwner = true; migrating = true; break }
+		}
 	}
-	if loaded.Version != 1 {
-		return errors.New("unsupported cloud state version")
-	}
-	if loaded.Spaces == nil {
-		loaded.Spaces = []Space{}
+	if migrating {
+		for i := range loaded.Spaces {
+			if !loaded.Spaces[i].Owner {
+				loaded.Spaces[i].CanUpload = true
+				loaded.Spaces[i].CanDelete = true
+				loaded.Spaces[i].CanRename = true
+				loaded.Spaces[i].CanShare = true
+			}
+		}
+		loaded.Version = 2
 	}
 	stateMu.Lock()
 	cloud = loaded
 	stateMu.Unlock()
 	for _, space := range loaded.Spaces {
-		if !space.Admin {
-			if err := os.MkdirAll(spacePath(space.ID), 0777); err != nil {
-				return err
-			}
-		}
+		if !space.Owner { if err := os.MkdirAll(spacePath(space.ID), 0777); err != nil { return err } }
+	}
+	if migrating {
+		stateMu.Lock()
+		err := saveStateLocked()
+		stateMu.Unlock()
+		if err != nil { return err }
 	}
 	return nil
 }
@@ -199,16 +229,14 @@ func spacePath(id string) string {
 }
 
 func spaceHome(space Space) string {
-	if space.Admin {
-		return rootDir
-	}
+	if space.Guest { return publicDir }
+	if space.Owner { return rootDir }
 	return spacePath(space.ID)
 }
 
 func spaceUsage(space Space) (int64, error) {
-	if !space.Admin {
-		return directoryUsage(spacePath(space.ID))
-	}
+	if space.Guest { return directoryUsage(publicDir) }
+	if !space.Owner { return directoryUsage(spacePath(space.ID)) }
 	var used int64
 	err := filepath.Walk(rootDir, func(path string, info os.FileInfo, walkErr error) error {
 		if walkErr != nil {
@@ -220,7 +248,7 @@ func spaceUsage(space Space) (int64, error) {
 				return err
 			}
 			first := strings.Split(rel, string(os.PathSeparator))[0]
-			if first == "users" || first == ".moaaz-cloud" {
+			if first == "users" || first == ".moaaz-cloud" || first == "public" {
 				if info.IsDir() {
 					return filepath.SkipDir
 				}
@@ -393,6 +421,9 @@ func requireSpace(w http.ResponseWriter, r *http.Request) (Space, bool) {
 		writeError(w, http.StatusUnauthorized, "سجّل الدخول أولاً")
 		return Space{}, false
 	}
+	if session.SpaceID == "__guest__" {
+		return Space{ID: "__guest__", Name: "ضيف", Guest: true, CanUpload: true, CanDelete: true, CanRename: true, CanShare: true}, true
+	}
 	space, ok := findSpaceByID(session.SpaceID)
 	if !ok {
 		clearSession(w, r)
@@ -545,7 +576,7 @@ func handleSetup(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusInternalServerError, "تعذر إنشاء حساب المسؤول")
 		return
 	}
-	space := Space{ID: id, Name: input.Name, Username: input.Username, Admin: true, CreatedAt: time.Now().Unix()}
+	space := Space{ID: id, Name: input.Name, Username: input.Username, Admin: true, Owner: true, CanUpload: true, CanDelete: true, CanRename: true, CanShare: true, CreatedAt: time.Now().Unix()}
 	if err := setPassword(&space, input.Password); err != nil {
 		writeError(w, http.StatusInternalServerError, "تعذر تأمين كلمة المرور")
 		return
@@ -609,7 +640,12 @@ func handleMe(w http.ResponseWriter, r *http.Request) {
 	}
 	writeJSON(w, http.StatusOK, map[string]interface{}{
 		"setupRequired": false, "name": space.Name, "username": space.Username,
-		"admin": space.Admin, "quotaBytes": space.QuotaBytes, "usedBytes": used,
+		"admin": space.Admin, "owner": space.Owner, "guest": space.Guest,
+		"canUpload": space.Admin || space.Owner || space.Guest || space.CanUpload,
+		"canDelete": space.Admin || space.Owner || space.Guest || space.CanDelete,
+		"canRename": space.Admin || space.Owner || space.Guest || space.CanRename,
+		"canShare": space.Admin || space.Owner || space.Guest || space.CanShare,
+		"quotaBytes": space.QuotaBytes, "usedBytes": used,
 	})
 }
 
@@ -638,7 +674,9 @@ func handleList(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	dir, err := safeUserPath(spaceHome(space), r.URL.Query().Get("path"))
+	base, baseErr := spaceBase(space, r.URL.Query().Get("scope"))
+	if baseErr != nil { writeError(w, http.StatusBadRequest, "نطاق الملفات غير صالح"); return }
+	dir, err := safeUserPath(base, r.URL.Query().Get("path"))
 	if err != nil {
 		writeError(w, http.StatusBadRequest, "المجلد المطلوب غير صالح")
 		return
@@ -661,7 +699,7 @@ func handleList(w http.ResponseWriter, r *http.Request) {
 	})
 	items := make([]Item, 0, len(entries))
 	for _, entry := range entries {
-		if strings.HasPrefix(entry.Name(), ".moaaz-") || (space.Admin && (entry.Name() == "users" || entry.Name() == ".moaaz-cloud")) {
+		if strings.HasPrefix(entry.Name(), ".moaaz-") || (base == rootDir && (entry.Name() == "users" || entry.Name() == ".moaaz-cloud" || entry.Name() == "public")) {
 			continue
 		}
 		itemInfo, err := entry.Info()
@@ -690,13 +728,15 @@ func handleUpload(w http.ResponseWriter, r *http.Request) {
 	}
 	reader := multipart.NewReader(r.Body, params["boundary"])
 	base := spaceHome(space)
+	scope := ""
+	if !space.Guest && !space.Admin && !space.Owner && !space.CanUpload { writeError(w, http.StatusForbidden, "ليس لديك إذن رفع الملفات"); return }
 	used, err := spaceUsage(space)
 	if err != nil {
 		writeError(w, http.StatusInternalServerError, "تعذر حساب مساحة المستخدم")
 		return
 	}
 	remaining := maxUploadSize
-	if space.QuotaBytes > 0 {
+	if space.QuotaBytes > 0 && scope != "public" {
 		remaining = space.QuotaBytes - used
 		if remaining < 0 {
 			remaining = 0
@@ -715,6 +755,16 @@ func handleUpload(w http.ResponseWriter, r *http.Request) {
 		}
 		field := part.FormName()
 		filename := part.FileName()
+		if field == "scope" && filename == "" {
+			value, readErr := io.ReadAll(io.LimitReader(part, 32)); _ = part.Close()
+			if readErr != nil || len(value) > 16 { writeError(w, http.StatusBadRequest, "نطاق الرفع غير صالح"); return }
+			scope = string(value)
+			base, err = spaceBase(space, scope)
+			if err != nil { writeError(w, http.StatusBadRequest, "نطاق الرفع غير صالح"); return }
+			if !canSpaceAction(space, "upload") { writeError(w, http.StatusForbidden, "ليس لديك إذن رفع الملفات"); return }
+			if scope == "public" { remaining = maxUploadSize }
+			continue
+		}
 		if field == "path" && filename == "" {
 			value, readErr := io.ReadAll(io.LimitReader(part, 4097))
 			_ = part.Close()
@@ -804,6 +854,7 @@ func handleMkdir(w http.ResponseWriter, r *http.Request) {
 	var input struct {
 		Path string `json:"path"`
 		Name string `json:"name"`
+		Scope string `json:"scope"`
 	}
 	if err := decodeJSON(w, r, &input); err != nil {
 		writeError(w, http.StatusBadRequest, "بيانات المجلد غير صالحة")
@@ -814,11 +865,11 @@ func handleMkdir(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusBadRequest, "اسم المجلد غير صالح")
 		return
 	}
-	if _, err := safeUserPath(spaceHome(space), input.Path); err != nil {
-		writeError(w, http.StatusBadRequest, "المسار غير صالح")
-		return
-	}
-	target, err := safeUserPath(spaceHome(space), filepath.ToSlash(filepath.Join(input.Path, name)))
+	if !canSpaceAction(space, "upload") { writeError(w, http.StatusForbidden, "ليس لديك إذن إنشاء مجلدات"); return }
+	base, baseErr := spaceBase(space, input.Scope)
+	if baseErr != nil { writeError(w, http.StatusBadRequest, "النطاق غير صالح"); return }
+	if _, err := safeUserPath(base, input.Path); err != nil { writeError(w, http.StatusBadRequest, "المسار غير صالح"); return }
+	target, err := safeUserPath(base, filepath.ToSlash(filepath.Join(input.Path, name)))
 	if err != nil {
 		writeError(w, http.StatusBadRequest, "المسار غير صالح")
 		return
@@ -841,16 +892,17 @@ func handleDelete(w http.ResponseWriter, r *http.Request) {
 	}
 	var input struct {
 		Path string `json:"path"`
+		Scope string `json:"scope"`
 	}
 	if err := decodeJSON(w, r, &input); err != nil || strings.TrimSpace(input.Path) == "" {
 		writeError(w, http.StatusBadRequest, "لا يمكن حذف جذر المساحة")
 		return
 	}
-	target, err := safeUserPath(spaceHome(space), input.Path)
-	if err != nil {
-		writeError(w, http.StatusBadRequest, "المسار غير صالح")
-		return
-	}
+	if !canSpaceAction(space, "delete") { writeError(w, http.StatusForbidden, "ليس لديك إذن حذف الملفات"); return }
+	base, baseErr := spaceBase(space, input.Scope)
+	if baseErr != nil { writeError(w, http.StatusBadRequest, "النطاق غير صالح"); return }
+	target, err := safeUserPath(base, input.Path)
+	if err != nil || target == base { writeError(w, http.StatusBadRequest, "المسار غير صالح"); return }
 	if err := os.RemoveAll(target); err != nil {
 		writeError(w, http.StatusInternalServerError, "تعذر حذف العنصر")
 		return
@@ -870,13 +922,17 @@ func handleRename(w http.ResponseWriter, r *http.Request) {
 	var input struct {
 		Path string `json:"path"`
 		Name string `json:"name"`
+		Scope string `json:"scope"`
 	}
 	if err := decodeJSON(w, r, &input); err != nil {
 		writeError(w, http.StatusBadRequest, "بيانات إعادة التسمية غير صالحة")
 		return
 	}
-	source, err := safeUserPath(spaceHome(space), input.Path)
-	if err != nil || strings.TrimSpace(input.Path) == "" {
+	if !canSpaceAction(space, "rename") { writeError(w, http.StatusForbidden, "ليس لديك إذن إعادة تسمية الملفات"); return }
+	base, baseErr := spaceBase(space, input.Scope)
+	if baseErr != nil { writeError(w, http.StatusBadRequest, "النطاق غير صالح"); return }
+	source, err := safeUserPath(base, input.Path)
+	if err != nil || strings.TrimSpace(input.Path) == "" || source == base {
 		writeError(w, http.StatusBadRequest, "العنصر المطلوب غير صالح")
 		return
 	}
@@ -885,7 +941,7 @@ func handleRename(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusBadRequest, "الاسم الجديد غير صالح")
 		return
 	}
-	target, err := safeUserPath(spaceHome(space), filepath.ToSlash(filepath.Join(filepath.Dir(input.Path), name)))
+	target, err := safeUserPath(base, filepath.ToSlash(filepath.Join(filepath.Dir(input.Path), name)))
 	if err != nil {
 		writeError(w, http.StatusBadRequest, "المسار الجديد غير صالح")
 		return
@@ -909,7 +965,9 @@ func handleFile(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	target, err := safeUserPath(spaceHome(space), r.URL.Query().Get("path"))
+	base, baseErr := spaceBase(space, r.URL.Query().Get("scope"))
+	if baseErr != nil { http.NotFound(w, r); return }
+	target, err := safeUserPath(base, r.URL.Query().Get("path"))
 	if err != nil {
 		http.NotFound(w, r)
 		return
@@ -960,7 +1018,7 @@ func handleSpaces(w http.ResponseWriter, r *http.Request) {
 			writeError(w, http.StatusInternalServerError, "تعذر إنشاء معرف المساحة")
 			return
 		}
-		space := Space{ID: id, Name: input.Name, Username: input.Username, QuotaBytes: input.QuotaMB * 1024 * 1024, CreatedAt: time.Now().Unix()}
+		space := Space{ID: id, Name: input.Name, Username: input.Username, QuotaBytes: input.QuotaMB * 1024 * 1024, CanUpload: true, CanDelete: true, CanRename: true, CanShare: true, CreatedAt: time.Now().Unix()}
 		if err := setPassword(&space, input.Password); err != nil {
 			stateMu.Unlock()
 			writeError(w, http.StatusInternalServerError, "تعذر تأمين كلمة المرور")
@@ -995,7 +1053,12 @@ func handleSpaces(w http.ResponseWriter, r *http.Request) {
 		summaries = append(summaries, SpaceSummary{
 			ID: space.ID, Name: space.Name, Username: space.Username,
 			QuotaBytes: space.QuotaBytes, UsedBytes: used,
-			HasPassword: space.PasswordHash != "", Admin: space.Admin, CreatedAt: space.CreatedAt,
+			HasPassword: space.PasswordHash != "", Admin: space.Admin, Owner: space.Owner,
+			CanUpload: space.Admin || space.Owner || space.CanUpload,
+			CanDelete: space.Admin || space.Owner || space.CanDelete,
+			CanRename: space.Admin || space.Owner || space.CanRename,
+			CanShare: space.Admin || space.Owner || space.CanShare,
+			CreatedAt: space.CreatedAt,
 		})
 	}
 	writeJSON(w, http.StatusOK, map[string]interface{}{"spaces": summaries})
