@@ -690,7 +690,7 @@ func handleUpload(w http.ResponseWriter, r *http.Request) {
 	}
 	reader := multipart.NewReader(r.Body, params["boundary"])
 	base := spaceHome(space)
-	used, err := directoryUsage(base)
+	used, err := spaceUsage(space)
 	if err != nil {
 		writeError(w, http.StatusInternalServerError, "تعذر حساب مساحة المستخدم")
 		return
