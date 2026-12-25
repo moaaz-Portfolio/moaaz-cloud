@@ -3,549 +3,148 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090b10">
-<title>MOAAZ CLOUD — التخزين الشخصي</title>
+<meta name="theme-color" content="#080b12">
+<title>MOAAZ CLOUD</title>
 <style>
-:root{color-scheme:dark;--bg:#090b10;--panel:#11151d;--panel2:#151b25;--line:#252d39;--gold:#d7b56d;--gold2:#f0d79b;--text:#f3f1eb;--muted:#9aa3b1;--dim:#687281;--green:#65c59a;--red:#e27f79;--blue:#82aee8;--radius:18px;font-family:"Tajawal","Segoe UI",Tahoma,Arial,sans-serif}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 75% -12%,#32271955,transparent 34%),var(--bg);color:var(--text);font-family:inherit}
-button,input{font:inherit}button{cursor:pointer}
-.hidden{display:none!important}
-button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.auth-screen{min-height:100vh;display:grid;place-items:center;padding:26px}
-.auth-card{width:min(470px,100%);background:linear-gradient(145deg,#171c25,#10141b);border:1px solid #34302a;border-radius:26px;padding:34px;box-shadow:0 28px 90px #0008;position:relative;overflow:hidden}
-.auth-card:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-.brand{display:flex;align-items:center;gap:12px;direction:ltr;justify-content:flex-end}
-.brand-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#e2c47e,#98713c);display:grid;place-items:center;color:#17130d;box-shadow:0 7px 24px #b18b4a35}
-.brand-mark svg{width:24px;height:24px}
-.brand-name{font-family:Arial,sans-serif;font-size:20px;font-weight:800;letter-spacing:2px;color:#f5f1e7}
-.brand-name span{color:var(--gold)}
-.auth-copy{margin:30px 0 24px}
-.kicker{color:var(--gold);font-size:11px;letter-spacing:2px;font-weight:800}
-.auth-copy h1{font-size:27px;margin:10px 0 9px;letter-spacing:-.5px}
-.auth-copy p{color:var(--muted);font-size:13px;line-height:1.9;margin:0}
-.field{display:grid;gap:8px;margin:14px 0}
-.field label{font-size:12px;color:#c7cbd1}
-.field input{width:100%;height:47px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:#0c1016;color:var(--text);outline:none}
-.field input:focus{border-color:#9e814d;box-shadow:0 0 0 3px #d7b56d18}
-.field small,.hint{color:var(--dim);font-size:11px;line-height:1.7}
-.btn{border:1px solid var(--line);background:#171e28;color:#e8e5dd;border-radius:11px;height:42px;padding:0 15px;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:700;font-size:12px;transition:.18s}
-.btn:hover{border-color:#665536;background:#202834;transform:translateY(-1px)}
-.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
-.btn-gold{color:#19150d;border:1px solid #d8b875;background:linear-gradient(135deg,#ead49d,#c39b54);box-shadow:0 8px 22px #b58b3b20}
-.btn-gold:hover{background:linear-gradient(135deg,#f2dfaf,#d3ad66);border-color:#f0d79b}
-.btn-quiet{background:transparent}
-.btn-danger{color:#f0aaa4;border-color:#613b3c;background:#2a1a1c}
-.btn-small{height:32px;padding:0 10px;font-size:11px}
-.wide{width:100%;margin-top:10px}
-.auth-footer{border-top:1px solid var(--line);margin-top:25px;padding-top:16px;color:var(--dim);font-size:10px;display:flex;justify-content:space-between;gap:10px}
-.error-text{color:#ef9b94;font-size:12px;min-height:18px;margin-top:9px}
-.app{min-height:100vh;display:grid;grid-template-columns:248px minmax(0,1fr)}
-.sidebar{background:#0d1118;border-left:1px solid #222a35;padding:24px 17px;display:flex;flex-direction:column;min-height:100vh;position:sticky;top:0;height:100vh}
-.sidebar .brand{justify-content:flex-start;padding:0 8px 26px;border-bottom:1px solid var(--line)}
-.sidebar .brand-mark{width:37px;height:37px;border-radius:12px}
-.sidebar .brand-name{font-size:17px}
-.nav-caption{font-size:10px;color:#647080;font-weight:800;letter-spacing:1.5px;padding:24px 12px 9px}
-.nav{display:grid;gap:5px}
-.nav-btn{height:44px;border:1px solid transparent;background:transparent;color:#9aa4b1;border-radius:11px;display:flex;align-items:center;gap:12px;text-align:right;padding:0 13px;font-size:13px}
-.nav-btn svg{width:18px;height:18px;opacity:.85}
-.nav-btn:hover{background:#171e28;color:#eee8da}
-.nav-btn.active{background:linear-gradient(90deg,#6e573025,#d7b56d12);border-color:#66553688;color:var(--gold2)}
-.nav-btn.active svg{color:var(--gold)}
-.sidebar-bottom{margin-top:auto}
-.storage-mini{border:1px solid #302b22;background:linear-gradient(145deg,#1b1b1a,#141820);border-radius:14px;padding:14px;margin:18px 1px}
-.mini-head{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#d7d0c2}
-.mini-head span:last-child{color:var(--gold)}
-.mini-track,.track{height:6px;border-radius:99px;background:#2a313b;overflow:hidden;margin-top:12px}
-.mini-track i,.track i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#9b7940,#eed69b)}
-.mini-sub{font-size:10px;color:#727d8c;margin-top:9px;display:flex;justify-content:space-between}
-.side-foot{display:flex;align-items:center;gap:10px;padding:14px 8px 0;border-top:1px solid var(--line)}
-.avatar{height:34px;width:34px;border-radius:12px;background:#3a3020;color:var(--gold2);display:grid;place-items:center;font-size:13px;font-weight:800}
-.side-user{min-width:0;flex:1}
-.side-user b{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.side-user small{display:block;color:var(--dim);font-size:10px;margin-top:3px}
-.main{min-width:0;padding:27px clamp(18px,3vw,42px) 35px;max-width:1600px;width:100%;margin:auto}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:28px}
-.mobile-brand{display:none}
-.top-actions{display:flex;align-items:center;gap:10px}
-.network-pill{display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid #2d4037;border-radius:99px;color:#a3d4ba;font-size:11px;background:#10201870}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px #65c59a18}
-.page-title{font-size:22px;font-weight:800;margin:0}
-.page-subtitle{font-size:12px;color:var(--muted);margin:7px 0 0}
-.user-chip{display:flex;align-items:center;gap:9px;background:#141a23;border:1px solid var(--line);padding:6px 10px 6px 6px;border-radius:99px}
-.user-chip .avatar{width:30px;height:30px;border-radius:50%;font-size:11px}
-.user-chip span{font-size:11px;color:#d9d5ca}
-.view{display:none;animation:fadeUp .28s ease both}
-.view.active{display:block}
-.hero{display:flex;align-items:center;justify-content:space-between;gap:22px;background:radial-gradient(ellipse at 85% 15%,#95743b35,transparent 38%),linear-gradient(115deg,#191b1d,#151b25 66%,#1c1b19);border:1px solid #4a3e2a;border-radius:21px;padding:26px 29px;margin-bottom:19px;overflow:hidden;position:relative}
-.hero:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;border:1px solid #b38f4b22;left:8%;top:-115px;box-shadow:0 0 0 22px #b38f4b08,0 0 0 45px #b38f4b05}
-.hero-copy{position:relative;z-index:1}
-.hero-tag{font-size:10px;color:var(--gold);letter-spacing:1.7px;font-weight:800}
-.hero h2{font-size:23px;margin:10px 0 7px}
-.hero p{font-size:12px;color:#a9b0bb;margin:0;line-height:1.8}
-.hero .btn{position:relative;z-index:1;min-width:145px}
-.section-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:24px 0 13px}
-.section-head h3{font-size:14px;margin:0}
-.section-head p{font-size:11px;color:var(--muted);margin:5px 0 0}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
-.card{background:linear-gradient(145deg,#151b24,#11161e);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}
-.card-label{font-size:11px;color:#a4acb8;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.card-icon{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#29251d;color:var(--gold);margin-bottom:15px}
-.card-icon svg{width:18px;height:18px}
-.card-value{font-size:22px;font-weight:800;letter-spacing:.1px;margin-top:10px;direction:ltr;text-align:right}
-.card-note{font-size:10px;color:var(--dim);margin-top:6px}
-.disk-card{grid-column:span 2;padding:19px 20px}
-.disk-line{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.disk-line strong{font-size:13px}
-.disk-line span{font-size:11px;color:var(--muted)}
-.disk-numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
-.disk-numbers b{display:block;font-size:15px;direction:ltr;text-align:right}
-.disk-numbers small{display:block;font-size:10px;color:var(--dim);margin-top:5px}
-.disk-track{height:9px;border-radius:99px;background:#272f3a;margin-top:17px;overflow:hidden}
-.disk-track i{height:100%;display:block;width:0;background:linear-gradient(90deg,#92713b,#e6c87f);border-radius:99px}
-.space-progress{height:6px;border-radius:99px;background:#2b323d;overflow:hidden;margin-top:13px}
-.space-progress i{height:100%;display:block;background:linear-gradient(90deg,#8e7347,#d7b56d);width:0}
-.quick-actions{display:flex;flex-wrap:wrap;gap:9px}
-.quick-actions .btn{height:39px}
-.files-panel,.spaces-panel{background:#111720;border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.files-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.toolbar-group{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.search{height:38px;width:min(240px,48vw);background:#0b1017;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:0 12px;outline:none;font-size:12px}
-.search:focus{border-color:#8f774a}
-.breadcrumb{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:13px 18px;border-bottom:1px solid #202833;color:#8792a1;font-size:11px}
-.breadcrumb button{border:0;background:none;color:#b7bec8;padding:3px;font-size:11px}
-.breadcrumb button:hover{color:var(--gold)}
-.file-list{padding:0 17px 10px}
-.file-head,.file-row{display:grid;grid-template-columns:minmax(220px,1.7fr) .7fr .7fr 100px;align-items:center;gap:12px}
-.file-head{height:39px;color:#748091;font-size:10px;border-bottom:1px solid #252d38}
-.file-row{min-height:64px;border-bottom:1px solid #202833;font-size:11px}
-.file-row:last-child{border-bottom:0}
-.file-row:hover{background:#171f29}
-.file-name{display:flex;align-items:center;gap:11px;min-width:0}
-.file-icon{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:#202936;color:#a9b5c5;flex:none}
-.file-icon.folder{background:#302819;color:#e0bd73}
-.file-icon.image{background:#24233a;color:#b8a5ed}
-.file-icon.video{background:#1d2d3a;color:#8ebce6}
-.file-icon.pdf{background:#3a2426;color:#e59a95}
-.file-icon svg{width:18px;height:18px}
-.file-copy{min-width:0}
-.file-copy b{display:block;color:#e5e4df;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
-.file-copy small{display:block;color:#6e7a89;font-size:9px;margin-top:5px}
-.file-meta{color:#9aa4b1;direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
-.file-actions{display:flex;justify-content:flex-end;gap:3px}
-.icon-btn{width:29px;height:29px;border:1px solid transparent;background:transparent;color:#8490a0;border-radius:8px;display:grid;place-items:center}
-.icon-btn:hover{color:var(--gold2);background:#252b35;border-color:#403927}
-.icon-btn svg{width:15px;height:15px}
-.empty{min-height:220px;display:grid;place-items:center;text-align:center;color:#85909e;font-size:12px}
-.empty strong{display:block;color:#d5d4cf;font-size:14px;margin-bottom:7px}
-.upload-status{padding:12px 18px;display:none;border-bottom:1px solid var(--line);background:#151d27}
-.upload-status.show{display:block}
-.upload-top{display:flex;justify-content:space-between;font-size:11px;color:#c9c4b7;margin-bottom:9px}
-.upload-track{height:5px;background:#303743;border-radius:99px;overflow:hidden}
-.upload-track i{height:100%;width:0;display:block;background:var(--gold);transition:width .1s}
-.spaces-grid{padding:17px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.space-card{border:1px solid #2a3340;border-radius:14px;background:linear-gradient(145deg,#171f29,#121820);padding:16px}
-.space-card-top{display:flex;align-items:flex-start;gap:11px}
-.space-avatar{width:39px;height:39px;border-radius:12px;background:#302719;color:var(--gold2);display:grid;place-items:center;font-weight:800}
-.space-info{min-width:0;flex:1}
-.space-info b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.space-info small{display:block;font-size:10px;color:#8a95a4;margin-top:5px}
-.role{font-size:9px;color:var(--gold);border:1px solid #6a5839;border-radius:99px;padding:4px 7px;white-space:nowrap}
-.space-stats{display:flex;justify-content:space-between;gap:10px;margin-top:18px;color:#aab2bd;font-size:10px}
-.space-card .space-progress{margin-top:9px}
-.space-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}
-.lock-state{font-size:10px;color:#aab1ba}
-.modal-backdrop{position:fixed;inset:0;background:#030509c9;backdrop-filter:blur(8px);display:none;place-items:center;padding:18px;z-index:50}
-.modal-backdrop.open{display:grid}
-.modal{width:min(500px,100%);max-height:min(90vh,760px);overflow:auto;background:#141a23;border:1px solid #3b3a34;border-radius:19px;padding:22px;box-shadow:0 30px 100px #000b}
-.modal h3{font-size:17px;margin:0 0 7px}
-.modal p{font-size:11px;color:#8f9aa8;line-height:1.7;margin:0 0 16px}
-.modal .field{margin:12px 0}
-.modal .field input{height:43px}
-.modal-actions{display:flex;justify-content:flex-start;gap:8px;margin-top:18px}
-.check-line{display:flex;align-items:center;gap:9px;color:#abb4c0;font-size:11px;margin:12px 0}
-.check-line input{accent-color:#d7b56d}
-.preview-content{width:min(1000px,95vw);height:min(82vh,760px);background:#0b0e13;border:1px solid #45402f;border-radius:15px;display:grid;place-items:center;overflow:hidden}
-.preview-content img,.preview-content video{max-width:100%;max-height:100%;object-fit:contain}
-.preview-content iframe{width:100%;height:100%;border:0;background:#fff}
-.preview-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
-.toast-wrap{position:fixed;bottom:18px;left:18px;z-index:80;display:grid;gap:8px}
-.toast{background:#202a35;border:1px solid #3a4654;color:#e8e6df;padding:11px 14px;border-radius:11px;font-size:11px;box-shadow:0 12px 35px #0008;max-width:min(360px,90vw)}
-.toast.bad{border-color:#75413f;color:#f2b0a9}
-@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@media(max-width:1000px){.app{grid-template-columns:215px minmax(0,1fr)}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.disk-card{grid-column:span 2}}
-@media(max-width:760px){.app{display:block}.sidebar{position:sticky;top:0;z-index:20;height:auto;min-height:0;padding:10px 13px;border-left:0;border-bottom:1px solid var(--line)}.sidebar .brand{display:none}.nav-caption,.storage-mini,.side-foot{display:none}.nav{display:flex;overflow:auto;gap:6px}.nav-btn{height:38px;white-space:nowrap;padding:0 12px;font-size:11px}.nav-btn svg{width:15px}.main{padding:19px 14px 28px}.topbar{margin-bottom:20px}.mobile-brand{display:flex;align-items:center;gap:8px;direction:ltr;font:800 14px Arial;letter-spacing:1px}.mobile-brand span{color:var(--gold)}.network-pill{display:none}.hero{padding:21px;align-items:flex-start;flex-direction:column}.hero h2{font-size:20px}.hero .btn{min-width:130px}.file-head{display:none}.file-row{grid-template-columns:minmax(0,1fr) 78px;gap:6px;padding:10px 0}.file-row .file-meta:nth-child(3){display:none}.file-row .file-actions{grid-column:2;grid-row:1}.file-row .file-meta{grid-column:2;grid-row:2;font-size:9px}.file-row .file-name{grid-column:1;grid-row:1 / span 2}.spaces-grid{grid-template-columns:1fr}.files-toolbar{padding:13px}.search{width:100%}.toolbar-group{width:100%}.toolbar-group .search{flex:1}.section-head{align-items:flex-start}}
-@media(max-width:470px){.cards{grid-template-columns:1fr}.disk-card{grid-column:auto}.disk-numbers{gap:4px}.disk-numbers b{font-size:12px}.card-value{font-size:20px}.topbar .page-title{font-size:18px}.user-chip span{display:none}.auth-card{padding:25px}.auth-copy h1{font-size:23px}}
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#080b12;--panel:rgba(18,23,34,.78);--panel2:rgba(25,31,44,.76);--gold:#e6c77a;--gold2:#9d7938;--text:#f5f1e8;--muted:#9ba4b4;--line:rgba(255,255,255,.09);--red:#ff7777;--green:#69d9ac;--shadow:0 25px 85px rgba(0,0,0,.42)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:"Tajawal",Tahoma,sans-serif}body{overflow-x:hidden;background:radial-gradient(ellipse at 18% 18%,rgba(34,65,92,.34),transparent 42%),radial-gradient(ellipse at 82% 80%,rgba(124,91,37,.18),transparent 38%),#080b12}button,input{font:inherit}button{cursor:pointer}.ambient{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,black,transparent 95%)}.orb{position:absolute;width:48vw;height:48vw;min-width:320px;min-height:320px;border-radius:50%;filter:blur(90px);opacity:.13;animation:drift 19s ease-in-out infinite alternate}.orb.a{background:#4b7899;left:-12%;top:-18%}.orb.b{background:#b58d46;right:-18%;bottom:-25%;animation-delay:-7s}.orb.c{background:#7557a3;width:26vw;height:26vw;left:48%;top:40%;opacity:.08;animation-duration:24s}@keyframes drift{0%{transform:translate3d(-2%,0,0) scale(.92)}100%{transform:translate3d(9%,11%,0) scale(1.12)}}.grain{position:fixed;inset:0;z-index:0;opacity:.035;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E")}
+#auth,#app{position:relative;z-index:1}.auth-wrap{min-height:100vh;display:grid;place-items:center;padding:36px 18px}.auth-card{width:min(100%,520px);border:1px solid rgba(230,199,122,.18);border-radius:30px;background:linear-gradient(145deg,rgba(22,29,42,.9),rgba(10,14,23,.87));box-shadow:var(--shadow),inset 0 1px rgba(255,255,255,.07);padding:36px;backdrop-filter:blur(24px);animation:rise .75s cubic-bezier(.2,.8,.2,1) both;position:relative;overflow:hidden}.auth-card:before{content:"";position:absolute;inset:-1px auto auto 15%;width:70%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);box-shadow:0 0 30px rgba(230,199,122,.5)}@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:none}}.brand{text-align:center;margin-bottom:28px}.brand-mark{width:66px;height:66px;margin:0 auto 14px;border-radius:22px;border:1px solid rgba(230,199,122,.38);display:grid;place-items:center;color:var(--gold);font-size:30px;background:linear-gradient(145deg,rgba(230,199,122,.16),rgba(230,199,122,.025));box-shadow:0 12px 35px rgba(0,0,0,.22),inset 0 0 22px rgba(230,199,122,.09);animation:glow 4s ease-in-out infinite}.brand-mark svg{width:34px;height:34px}@keyframes glow{50%{box-shadow:0 0 36px rgba(230,199,122,.22),inset 0 0 26px rgba(230,199,122,.14)}}.brand h1{font-size:27px;letter-spacing:3px;margin:0;font-weight:900}.brand h1 span{color:var(--gold)}.brand p{color:var(--muted);margin:8px 0 0;font-size:14px}.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:9px}.auth-heading{font-size:22px;margin:0 0 7px}.sub{color:var(--muted);font-size:14px;line-height:1.7;margin:0 0 22px}.account-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.account{border:1px solid var(--line);background:rgba(255,255,255,.035);border-radius:18px;padding:15px;text-align:right;color:var(--text);display:flex;align-items:center;gap:12px;transition:.25s;min-width:0}.account:hover{border-color:rgba(230,199,122,.55);transform:translateY(-3px);background:rgba(230,199,122,.07)}.avatar{width:44px;height:44px;flex:0 0 44px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(140deg,rgba(230,199,122,.24),rgba(230,199,122,.04));color:var(--gold);font-size:20px;font-weight:900}.account-info{min-width:0;flex:1}.account-info b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}.account-info small{display:block;color:var(--muted);font-size:12px;margin-top:4px}.pill{font-size:10px;padding:4px 7px;border-radius:20px;color:var(--gold);border:1px solid rgba(230,199,122,.2);white-space:nowrap}.auth-divider{display:flex;align-items:center;gap:12px;color:#697384;font-size:12px;margin:20px 0}.auth-divider:before,.auth-divider:after{content:"";height:1px;background:var(--line);flex:1}.field{margin:0 0 15px}.field label{display:block;font-size:13px;color:#c8cfda;margin:0 0 8px}.field input{width:100%;border:1px solid var(--line);border-radius:13px;padding:13px 14px;background:rgba(0,0,0,.22);color:var(--text);outline:none;transition:.2s}.field input:focus{border-color:rgba(230,199,122,.65);box-shadow:0 0 0 3px rgba(230,199,122,.08)}.field input::placeholder{color:#677184}.row-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.btn{border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.045);color:var(--text);padding:11px 16px;transition:.2s;font-weight:700}.btn:hover{transform:translateY(-2px);border-color:rgba(230,199,122,.4);background:rgba(230,199,122,.08)}.btn-gold{background:linear-gradient(120deg,#c29a4f,#f0d994);color:#17130b;border:0;box-shadow:0 8px 25px rgba(196,157,79,.18)}.btn-gold:hover{background:linear-gradient(120deg,#d0aa61,#f5e2a9)}.btn-block{width:100%;padding:14px}.btn-quiet{background:transparent;border-color:transparent;color:#c1c8d3}.btn-danger{color:#ff9999;border-color:rgba(255,119,119,.2)}.btn-small{padding:7px 11px;font-size:12px;border-radius:10px}.auth-actions{display:flex;gap:10px;margin-top:18px}.auth-actions>*{flex:1}.link-btn{border:0;background:transparent;color:var(--gold);padding:8px 0;font-size:13px}.link-row{display:flex;justify-content:space-between;align-items:center;margin-top:11px}.error{color:#ff9d9d;font-size:13px;min-height:20px;margin:8px 0}.hint{color:var(--muted);font-size:12px;line-height:1.7}.hidden{display:none!important}
+#app{display:none;min-height:100vh}.shell{max-width:1600px;margin:auto;display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh;padding:16px;gap:16px}.sidebar{border:1px solid var(--line);border-radius:24px;background:rgba(13,18,28,.84);backdrop-filter:blur(22px);padding:22px 16px;display:flex;flex-direction:column;min-height:calc(100vh - 32px);position:sticky;top:16px;height:calc(100vh - 32px)}.side-brand{display:flex;align-items:center;gap:11px;padding:3px 7px 24px;border-bottom:1px solid var(--line)}.side-brand .brand-mark{width:43px;height:43px;margin:0;border-radius:14px;font-size:21px}.side-brand b{font-size:17px;letter-spacing:1.5px}.side-brand small{display:block;color:var(--muted);font-size:10px;margin-top:3px;letter-spacing:1px}.nav-label{color:#657084;font-size:10px;letter-spacing:1.5px;font-weight:800;padding:25px 12px 9px}.nav-btn{width:100%;border:1px solid transparent;border-radius:13px;color:#aeb7c7;background:transparent;padding:12px 13px;text-align:right;display:flex;align-items:center;gap:12px;margin:3px 0;transition:.2s}.nav-btn .ico{width:22px;text-align:center;font-size:17px;color:#8e9aad}.nav-btn:hover{background:rgba(255,255,255,.04);color:white}.nav-btn.active{background:linear-gradient(100deg,rgba(230,199,122,.16),rgba(230,199,122,.04));border-color:rgba(230,199,122,.18);color:#f5e4b7}.nav-btn.active .ico{color:var(--gold)}.sidebar-foot{margin-top:auto}.disk-mini{border:1px solid rgba(230,199,122,.13);border-radius:16px;padding:14px;background:rgba(230,199,122,.035);margin-bottom:14px}.disk-mini-top{display:flex;justify-content:space-between;font-size:12px;color:#d7dce5}.disk-mini-top b{color:var(--gold)}.progress{height:6px;background:rgba(255,255,255,.08);border-radius:10px;overflow:hidden;margin:11px 0 7px}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#987239,#f0d994);border-radius:10px;transition:width .7s}.disk-mini small{font-size:10px;color:var(--muted)}.profile{display:flex;align-items:center;gap:10px;padding:12px 5px 3px}.profile .avatar{width:38px;height:38px;flex-basis:38px;border-radius:12px;font-size:16px}.profile b{font-size:13px}.profile small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.main{min-width:0;padding:8px 8px 28px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 4px 24px}.page-title h2{font-size:25px;margin:0 0 4px}.page-title p{margin:0;color:var(--muted);font-size:13px}.top-actions{display:flex;gap:9px;align-items:center}.status{border:1px solid rgba(105,217,172,.16);background:rgba(105,217,172,.06);color:var(--green);border-radius:30px;padding:8px 12px;font-size:11px}.view{display:none;animation:rise .4s ease both}.view.active{display:block}.hero{border:1px solid rgba(230,199,122,.16);background:radial-gradient(ellipse at 90% 15%,rgba(210,173,91,.18),transparent 45%),linear-gradient(120deg,rgba(25,34,49,.94),rgba(15,21,32,.92));border-radius:24px;padding:28px;position:relative;overflow:hidden;box-shadow:var(--shadow)}.hero:after{content:"";position:absolute;width:240px;height:240px;border:1px solid rgba(230,199,122,.12);border-radius:50%;left:-70px;top:-120px;box-shadow:0 0 0 30px rgba(230,199,122,.025),0 0 0 60px rgba(230,199,122,.02)}.hero h3{font-size:25px;margin:0 0 8px;position:relative;z-index:1}.hero p{margin:0;color:#aeb8c8;position:relative;z-index:1;line-height:1.8}.hero .hero-tag{display:inline-flex;margin-top:18px;padding:7px 12px;border:1px solid rgba(230,199,122,.2);border-radius:30px;color:var(--gold);font-size:11px;position:relative;z-index:1}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:16px 0}.stat{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:18px;backdrop-filter:blur(15px);transition:.22s}.stat:hover{transform:translateY(-3px);border-color:rgba(230,199,122,.22)}.stat small{display:block;color:var(--muted);font-size:12px}.stat b{display:block;font-size:22px;margin-top:9px;color:#f6e6bf}.stat .stat-icon{float:left;color:var(--gold);font-size:18px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0 13px}.section-head h3{font-size:17px;margin:0}.section-head p{font-size:12px;color:var(--muted);margin:5px 0 0}.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.quick{border:1px solid var(--line);border-radius:17px;padding:17px;background:var(--panel);text-align:right;color:var(--text);transition:.2s}.quick:hover{transform:translateY(-3px);border-color:rgba(230,199,122,.32)}.quick span{font-size:22px;color:var(--gold)}.quick b{display:block;margin:9px 0 3px}.quick small{color:var(--muted);font-size:11px}
+.file-toolbar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:0 0 14px}.scope-switch{display:flex;gap:5px;padding:4px;border:1px solid var(--line);border-radius:13px;background:rgba(0,0,0,.18)}.scope-btn{border:0;background:transparent;color:var(--muted);border-radius:9px;padding:8px 13px;font-size:12px}.scope-btn.active{background:rgba(230,199,122,.15);color:var(--gold)}.search{margin-right:auto;min-width:190px;max-width:300px;flex:1;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.2);color:var(--text);padding:10px 13px;outline:none}.breadcrumb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:12px 2px}.breadcrumb button{border:0;background:none;color:var(--gold);padding:2px}.file-panel{border:1px solid var(--line);border-radius:19px;background:var(--panel);overflow:hidden}.file-head,.file-row{display:grid;grid-template-columns:minmax(190px,1fr) 110px 110px 155px;align-items:center;gap:12px;padding:13px 17px}.file-head{color:#8792a4;background:rgba(255,255,255,.025);font-size:11px;border-bottom:1px solid var(--line)}.file-row{border-bottom:1px solid rgba(255,255,255,.045);transition:.18s}.file-row:last-child{border:0}.file-row:hover{background:rgba(255,255,255,.025)}.file-name{display:flex;align-items:center;gap:11px;min-width:0}.file-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:rgba(230,199,122,.08);color:var(--gold);font-size:17px;flex:0 0 38px}.file-copy{min-width:0}.file-copy b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}.file-copy small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.file-meta{font-size:11px;color:#9ba5b4}.file-actions{display:flex;gap:5px;justify-content:flex-end}.icon-btn{width:29px;height:29px;border:1px solid transparent;border-radius:9px;color:#9ba6b7;background:rgba(255,255,255,.04);display:grid;place-items:center;text-decoration:none;font-size:14px}.icon-btn:hover{border-color:rgba(230,199,122,.3);color:var(--gold)}.empty{padding:55px 20px;text-align:center;color:var(--muted);font-size:13px}.empty b{display:block;color:#e4e8ef;font-size:15px;margin-bottom:6px}.space-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.space-card{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:17px;transition:.2s}.space-card:hover{border-color:rgba(230,199,122,.25);transform:translateY(-2px)}.space-top{display:flex;align-items:center;gap:11px}.space-top .avatar{width:42px;height:42px;flex-basis:42px}.space-data{min-width:0;flex:1}.space-data b{font-size:14px}.space-data small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.role{font-size:10px;color:var(--gold);border:1px solid rgba(230,199,122,.18);border-radius:20px;padding:5px 8px}.space-info-row{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin:17px 0 8px}.space-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:13px}.space-buttons{display:flex;gap:6px;flex-wrap:wrap}.request{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);background:var(--panel);padding:15px;border-radius:15px;margin-bottom:10px}.request b{font-size:13px}.request small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.request-actions{display:flex;gap:6px}.modal-backdrop,.preview-backdrop{position:fixed;inset:0;z-index:30;background:rgba(1,4,9,.75);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:18px}.modal-backdrop.open,.preview-backdrop.open{display:flex;animation:fade .2s ease}.modal{width:min(100%,570px);max-height:88vh;overflow:auto;border:1px solid rgba(230,199,122,.22);border-radius:23px;background:linear-gradient(145deg,#1a2230,#0e141f);padding:24px;box-shadow:var(--shadow);animation:rise .28s ease}.modal.wide{width:min(100%,900px)}.modal h3{margin:0 0 8px;font-size:20px}.modal p{color:var(--muted);font-size:12px;line-height:1.7;margin:0 0 18px}.modal-actions{display:flex;gap:8px;justify-content:flex-start;margin-top:18px}.check-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.check{border:1px solid var(--line);padding:10px;border-radius:11px;color:#c4ccd8;font-size:12px;display:flex;gap:8px;align-items:center}.check input{accent-color:#d7b66d}.inspector-list{display:grid;gap:7px}.inspect-item{width:100%;border:1px solid var(--line);background:rgba(255,255,255,.025);color:var(--text);padding:11px;border-radius:11px;display:flex;justify-content:space-between;text-align:right}.inspect-item:hover{border-color:rgba(230,199,122,.3)}.toast{position:fixed;z-index:50;bottom:22px;left:22px;padding:13px 17px;border-radius:13px;background:#202b38;border:1px solid rgba(105,217,172,.25);box-shadow:var(--shadow);color:#dff8eb;font-size:13px;opacity:0;transform:translateY(12px);pointer-events:none;transition:.25s}.toast.show{opacity:1;transform:none}.toast.bad{border-color:rgba(255,119,119,.3);color:#ffd7d7}.upload-progress{display:none;border:1px solid rgba(230,199,122,.18);border-radius:13px;padding:12px;margin-bottom:12px;background:rgba(230,199,122,.04)}.upload-progress.show{display:block}.upload-progress small{color:var(--muted)}.preview-content{max-height:78vh;overflow:auto;text-align:center}.preview-content img,.preview-content video,.preview-content iframe{max-width:100%;width:100%;max-height:70vh;border:0;border-radius:12px;background:#05070b}.mobile-head{display:none}
+@media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.shell{grid-template-columns:220px 1fr}.file-head,.file-row{grid-template-columns:minmax(150px,1fr) 85px 90px 140px}}
+@media(max-width:760px){.shell{display:block;padding:10px}.sidebar{position:relative;top:auto;height:auto;min-height:0;padding:13px;border-radius:18px;margin-bottom:12px}.side-brand{padding:3px 5px 12px}.side-brand .brand-mark{width:36px;height:36px}.nav-label,.disk-mini,.sidebar-foot{display:none}.nav-btn{width:auto;display:inline-flex;padding:9px 10px;margin:8px 2px 0;font-size:11px}.nav-btn .ico{font-size:14px;width:auto}.main{padding:6px 2px 20px}.topbar{padding:8px 4px 16px}.page-title h2{font-size:21px}.status{display:none}.hero{padding:22px}.hero h3{font-size:21px}.quick-grid{grid-template-columns:1fr}.space-grid{grid-template-columns:1fr}.file-head{display:none}.file-row{grid-template-columns:minmax(0,1fr) auto;gap:7px}.file-meta{display:none}.file-actions{grid-column:2;grid-row:1}.file-name{grid-column:1;grid-row:1}.file-toolbar{gap:6px}.search{max-width:none;min-width:130px;order:4;flex-basis:100%}.account-grid{grid-template-columns:1fr}.auth-card{padding:25px 20px;border-radius:23px}.stats{gap:8px}.stat{padding:13px}.stat b{font-size:18px}.row-fields{grid-template-columns:1fr}.top-actions .btn{padding:9px 11px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
-<section id="authScreen" class="auth-screen">
-  <div class="auth-card">
-    <div class="brand">
-      <div class="brand-name">MOAAZ <span>CLOUD</span></div>
-      <div class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M4 8.1 12 3l8 5.1v7.8L12 21l-8-5.1V8.1Z" stroke="currentColor" stroke-width="1.6"/><path d="m4.4 8.2 7.6 4.7 7.6-4.7M12 13v7.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
-    </div>
-    <div class="auth-copy">
-      <div class="kicker">PRIVATE STORAGE SYSTEM</div>
-      <h1 id="authTitle">مساحتك السحابية الخاصة</h1>
-      <p id="authDescription">ملفاتك على الهارد الخاص بك، متاحة بأمان من أجهزتك المتصلة بالشبكة المحلية.</p>
-    </div>
-    <form id="loginForm" class="hidden">
-      <div class="field"><label for="loginUsername">اسم المستخدم</label><input id="loginUsername" autocomplete="username" required placeholder="اكتب اسم المستخدم"></div>
-      <div class="field"><label for="loginPassword">كلمة المرور</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="كلمة المرور"></div>
-      <button class="btn btn-gold wide" type="submit">تسجيل الدخول</button>
-    </form>
-    <form id="setupForm" class="hidden">
-      <div class="field"><label for="adminName">اسم المسؤول</label><input id="adminName" required maxlength="80" placeholder="مثلاً: معاذ"></div>
-      <div class="field"><label for="adminUsername">اسم دخول المسؤول</label><input id="adminUsername" required minlength="3" maxlength="32" autocomplete="username" placeholder="admin"></div>
-      <div class="field"><label for="adminPassword">كلمة مرور المسؤول</label><input id="adminPassword" type="password" required minlength="8" maxlength="120" autocomplete="new-password" placeholder="8 أحرف على الأقل"></div>
-      <button class="btn btn-gold wide" type="submit">تهيئة MOAAZ CLOUD</button>
-      <div class="hint">سيتم حفظ إعدادات المسؤول على الهارد. احتفظ بكلمة المرور.</div>
-    </form>
-    <div id="authError" class="error-text"></div>
-    <div class="auth-footer"><span>LOCAL NETWORK ONLY</span><span>MOAAZ CLOUD · V2</span></div>
+<div class="ambient"><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div></div><div class="grain"></div>
+<section id="auth"><div class="auth-wrap"><div class="auth-card">
+  <div class="brand"><div class="brand-mark">✧</div><h1>MOAAZ <span>CLOUD</span></h1><p>مساحتك الرقمية، في مكان واحد</p></div>
+  <div id="setupPanel" class="hidden">
+    <div class="eyebrow">FIRST-TIME SETUP</div><h2 class="auth-heading">إنشاء حساب المالك</h2><p class="sub">الحساب الأول هو المالك الأساسي للنظام، ويمكنه إدارة كل الحسابات والمساحات.</p>
+    <form id="setupForm"><div class="field"><label>اسم المالك</label><input id="setupName" maxlength="80" required placeholder="اسمك"></div><div class="field"><label>اسم الدخول</label><input id="setupUsername" minlength="3" maxlength="32" required placeholder="moaaz"></div><div class="field"><label>كلمة المرور (8 أحرف على الأقل)</label><input id="setupPassword" type="password" minlength="8" required></div><button class="btn btn-gold btn-block" type="submit">إنشاء النظام <span>✦</span></button></form>
   </div>
-</section>
+  <div id="pickerPanel">
+    <div class="eyebrow">SECURE ACCESS</div><h2 class="auth-heading">اختار حسابك</h2><p class="sub">اختار المساحة اللي عايز تدخل عليها. الحسابات المحمية هتطلب كلمة المرور.</p>
+    <div id="accountGrid" class="account-grid"><div class="hint">جاري تحميل الحسابات...</div></div>
+    <div id="loginPanel" class="hidden">
+      <div class="auth-divider">تسجيل الدخول</div><h3 id="selectedName" class="auth-heading" style="font-size:18px"></h3><p id="selectedHint" class="sub" style="margin-bottom:14px"></p>
+      <form id="loginForm"><div id="passwordField" class="field"><label>كلمة المرور</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="اكتب كلمة المرور"></div><div id="authError" class="error"></div><button class="btn btn-gold btn-block" type="submit">دخول إلى المساحة</button></form>
+      <div class="link-row"><button id="forgotBtn" class="link-btn" type="button">نسيت كلمة المرور؟</button><button id="backAccounts" class="link-btn" type="button">تغيير الحساب ←</button></div>
+    </div>
+    <div class="auth-divider">أو</div><button id="guestBtn" class="btn btn-block" type="button">◉ الدخول كضيف إلى المساحة العامة</button>
+    <p class="hint" style="text-align:center;margin:13px 0 0">وضع الضيف لا يفتح المساحات الخاصة.</p>
+  </div>
+  <div id="resetPanel" class="hidden">
+    <div class="eyebrow">ACCOUNT RECOVERY</div><h2 class="auth-heading">استعادة الحساب</h2><p class="sub">اطلب موافقة المسؤول أولاً. بعد الموافقة هيوصلك رمز مؤقت لتعيين كلمة مرور جديدة.</p>
+    <div id="resetRequestBox"><div class="field"><label>اسم الدخول</label><input id="resetUsername" placeholder="اسم المستخدم"></div><button id="sendReset" class="btn btn-gold btn-block">إرسال طلب للمسؤول</button></div>
+    <div class="auth-divider">بعد موافقة المسؤول</div><form id="resetForm"><div class="field"><label>رمز الاستعادة</label><input id="resetToken" autocomplete="one-time-code" placeholder="الرمز الذي أعطاه لك المسؤول"></div><div class="field"><label>كلمة المرور الجديدة</label><input id="resetPassword" type="password" minlength="8" placeholder="8 أحرف على الأقل"></div><button class="btn btn-gold btn-block" type="submit">حفظ كلمة المرور الجديدة</button></form>
+    <div id="resetMsg" class="error"></div><button id="backFromReset" class="link-btn">العودة للحسابات</button>
+  </div>
+</div></div></section>
 
-<div id="app" class="app hidden">
+<section id="app">
+<div class="shell">
   <aside class="sidebar">
-    <div class="brand">
-      <div class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M4 8.1 12 3l8 5.1v7.8L12 21l-8-5.1V8.1Z" stroke="currentColor" stroke-width="1.6"/><path d="m4.4 8.2 7.6 4.7 7.6-4.7M12 13v7.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
-      <div class="brand-name">MOAAZ <span>CLOUD</span></div>
-    </div>
-    <div class="nav-caption">WORKSPACE</div>
-    <nav class="nav">
-      <button class="nav-btn active" data-view="dashboard"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.6"/><rect x="13" y="3" width="8" height="5" rx="2" stroke="currentColor" stroke-width="1.6"/><rect x="13" y="10" width="8" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.6"/></svg> نظرة عامة</button>
-      <button class="nav-btn" data-view="files"><svg viewBox="0 0 24 24" fill="none"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h5l2 2h7A1.5 1.5 0 0 1 20.5 9.5v8A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5v-10Z" stroke="currentColor" stroke-width="1.6"/></svg> ملفاتي</button>
-      <button class="nav-btn hidden" id="spacesNav" data-view="spaces"><svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3.2" stroke="currentColor" stroke-width="1.6"/><path d="M3 19c.4-3 2.5-4.7 6-4.7s5.6 1.7 6 4.7M16 5.3a3.2 3.2 0 0 1 0 5.8M17 14.6c2.4.4 3.8 1.8 4 4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> مساحات المستخدمين</button>
-    </nav>
-    <div class="sidebar-bottom">
-      <div class="storage-mini">
-        <div class="mini-head"><span>مساحة الهارد</span><span id="miniPercent">—</span></div>
-        <div class="mini-track"><i id="miniBar"></i></div>
-        <div class="mini-sub"><span id="miniUsed">— مستخدم</span><span id="miniFree">— متاح</span></div>
-      </div>
-      <div class="side-foot">
-        <div class="avatar" id="sideAvatar">M</div>
-        <div class="side-user"><b id="sideName">المستخدم</b><small id="sideRole">مساحة خاصة</small></div>
-        <button class="icon-btn" id="logoutBtn" title="تسجيل الخروج"><svg viewBox="0 0 24 24" fill="none"><path d="M10 5H5.5A1.5 1.5 0 0 0 4 6.5v11A1.5 1.5 0 0 0 5.5 19H10m4-4 4-3-4-3m4 3H9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      </div>
-    </div>
+    <div class="side-brand"><div class="brand-mark">✧</div><div><b>MOAAZ CLOUD</b><small>PRIVATE STORAGE SPACE</small></div></div>
+    <div class="nav-label">WORKSPACE</div>
+    <button class="nav-btn active" data-view="dashboard"><span class="ico">⌂</span>نظرة عامة</button>
+    <button class="nav-btn" data-view="files" id="privateNav"><span class="ico">▤</span>ملفاتي</button>
+    <button class="nav-btn" data-view="public"><span class="ico">◎</span>المساحة العامة</button>
+    <div id="adminNav" class="hidden"><div class="nav-label">ADMINISTRATION</div><button class="nav-btn" data-view="spaces"><span class="ico">♙</span>إدارة المستخدمين</button></div>
+    <div class="sidebar-foot"><div class="disk-mini"><div class="disk-mini-top"><span>مساحة الهارد</span><b id="miniPercent">—</b></div><div class="progress"><i id="miniBar"></i></div><small id="miniDetails">جاري قراءة التخزين...</small></div><div class="profile"><div class="avatar" id="profileAvatar">م</div><div><b id="profileName">مستخدم</b><small id="profileRole">حساب شخصي</small></div></div><button id="logoutBtn" class="btn btn-block" style="margin-top:13px">تسجيل الخروج ↗</button></div>
   </aside>
-
   <main class="main">
-    <header class="topbar">
-      <div>
-        <div class="mobile-brand">MOAAZ <span>CLOUD</span></div>
-        <h1 class="page-title" id="pageTitle">نظرة عامة</h1>
-        <p class="page-subtitle" id="pageSubtitle">ملخص مساحة التخزين الخاصة بك</p>
-      </div>
-      <div class="top-actions">
-        <div class="network-pill"><i class="dot"></i> متصل على الشبكة المحلية</div>
-        <div class="user-chip"><div class="avatar" id="topAvatar">M</div><span id="topName">المستخدم</span></div>
-      </div>
-    </header>
-
+    <header class="topbar"><div class="page-title"><h2 id="pageTitle">نظرة عامة</h2><p id="pageSubtitle">ملخص مساحة التخزين</p></div><div class="top-actions"><span class="status">● متصل محلياً</span><button id="refreshBtn" class="btn btn-small">↻ تحديث</button></div></header>
     <section class="view active" id="view-dashboard">
-      <div class="hero">
-        <div class="hero-copy">
-          <div class="hero-tag">YOUR PRIVATE CLOUD</div>
-          <h2 id="welcomeTitle">أهلاً بك في مساحتك</h2>
-          <p>إدارة ملفاتك ومجلداتك من مكان واحد، على الهارد الخاص بك.</p>
-        </div>
-        <button class="btn btn-gold" data-go="files">فتح ملفاتي <span>←</span></button>
-      </div>
-      <div class="section-head"><div><h3>حالة التخزين</h3><p>قراءة مباشرة من الهارد المتصل بالراوتر</p></div><button class="btn btn-small btn-quiet" id="refreshStorage">تحديث البيانات ↻</button></div>
-      <div class="cards">
-        <div class="card disk-card">
-          <div class="disk-line"><strong>الهارد المتصل</strong><span id="diskStatus">يتم الفحص…</span></div>
-          <div class="disk-track"><i id="diskBar"></i></div>
-          <div class="disk-numbers">
-            <div><b id="diskUsed">—</b><small>المستخدم</small></div>
-            <div><b id="diskFree">—</b><small>المتاح</small></div>
-            <div><b id="diskTotal">—</b><small>السعة الكلية</small></div>
-          </div>
-        </div>
-        <div class="card">
-          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7.5h16v11H4zM7 4h10M8 11h8m-8 3h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div class="card-label">مساحتي المستخدمة</div>
-          <div class="card-value" id="myUsed">—</div><div class="card-note" id="myQuota">جاري حساب المساحة</div>
-          <div class="space-progress"><i id="myQuotaBar"></i></div>
-        </div>
-        <div class="card">
-          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
-          <div class="card-label">نوع الحساب</div>
-          <div class="card-value" id="accountType">—</div><div class="card-note" id="accountHint">مساحة تخزين مستقلة</div>
-        </div>
-      </div>
-      <div class="section-head"><div><h3>اختصارات سريعة</h3><p>ابدأ من هنا</p></div></div>
-      <div class="quick-actions">
-        <button class="btn btn-gold" data-go="files">استعراض الملفات</button>
-        <button class="btn" id="quickUpload">رفع ملفات</button>
-        <button class="btn" id="quickFolder">إنشاء مجلد</button>
-        <button class="btn hidden" id="quickSpaces" data-go="spaces">إدارة المستخدمين</button>
-      </div>
+      <div class="hero"><div class="eyebrow">YOUR PERSONAL CLOUD</div><h3 id="welcomeTitle">أهلاً بك في MOAAZ CLOUD</h3><p>ملفاتك ومساحاتك المشتركة في واجهة واحدة، مع تحكم واضح في الوصول والصلاحيات.</p><span class="hero-tag">✦ تخزين محلي آمن داخل شبكتك</span></div>
+      <div class="stats"><div class="stat"><span class="stat-icon">◫</span><small>إجمالي سعة الهارد</small><b id="diskTotal">—</b></div><div class="stat"><span class="stat-icon">◉</span><small>المساحة المستخدمة</small><b id="diskUsed">—</b></div><div class="stat"><span class="stat-icon">◇</span><small>المساحة المتاحة</small><b id="diskFree">—</b></div><div class="stat"><span class="stat-icon">▣</span><small>مساحة حسابك</small><b id="myUsage">—</b></div></div>
+      <div class="section-head"><div><h3>اختصارات سريعة</h3><p>ابدأ من المكان اللي تحتاجه</p></div></div>
+      <div class="quick-grid"><button class="quick" data-go="files" id="quickPrivate"><span>▤</span><b>ملفاتي الخاصة</b><small>مساحتك الشخصية</small></button><button class="quick" data-go="public"><span>◎</span><b>المساحة العامة</b><small>ملفات متاحة للجميع</small></button><button class="quick" data-go="spaces" id="quickAdmin"><span>♙</span><b>إدارة الحسابات</b><small>المستخدمون والصلاحيات والطلبات</small></button></div>
     </section>
-
     <section class="view" id="view-files">
-      <div class="section-head"><div><h3>ملفاتي</h3><p>ملفاتك محفوظة داخل مساحتك الخاصة فقط</p></div><span class="hint" id="fileCount"></span></div>
-      <div class="files-panel">
-        <div class="files-toolbar">
-          <div class="toolbar-group">
-            <button class="btn btn-gold" id="uploadButton">＋ رفع ملفات</button>
-            <input id="fileInput" type="file" multiple hidden>
-            <button class="btn" id="newFolderButton">＋ مجلد جديد</button>
-            <button class="btn btn-quiet" id="reloadFiles">تحديث ↻</button>
-          </div>
-          <input class="search" id="searchFiles" type="search" placeholder="ابحث في المجلد الحالي…">
-        </div>
-        <div class="upload-status" id="uploadStatus"><div class="upload-top"><span id="uploadText">جارٍ الرفع…</span><span id="uploadPercent">0%</span></div><div class="upload-track"><i id="uploadBar"></i></div></div>
-        <div class="breadcrumb" id="breadcrumb"></div>
-        <div class="file-list">
-          <div class="file-head"><span>الاسم</span><span>النوع</span><span>الحجم</span><span>إجراءات</span></div>
-          <div id="fileRows"><div class="empty">جارٍ تحميل الملفات…</div></div>
-        </div>
-      </div>
+      <div class="section-head"><div><h3>ملفاتي الخاصة</h3><p>ملفات لا تظهر للمستخدمين الآخرين</p></div></div>
+      <div class="file-toolbar"><div class="scope-switch"><button class="scope-btn active" data-scope="private">ملفاتي</button><button class="scope-btn" data-scope="public">العامة</button></div><input id="searchFiles" class="search" placeholder="ابحث في الملفات..."><button id="newFolderBtn" class="btn btn-small">＋ مجلد</button><button id="uploadBtn" class="btn btn-gold btn-small">↑ رفع ملفات</button><input id="fileInput" type="file" multiple hidden></div>
+      <div id="uploadProgress" class="upload-progress"><div style="display:flex;justify-content:space-between"><b id="uploadLabel">جاري الرفع</b><small id="uploadPct">0%</small></div><div class="progress"><i id="uploadBar"></i></div></div>
+      <div id="breadcrumb" class="breadcrumb"></div><div class="file-panel"><div class="file-head"><span>الاسم</span><span>النوع</span><span>الحجم</span><span>الإجراءات</span></div><div id="fileRows"><div class="empty">جاري تحميل الملفات...</div></div></div>
     </section>
-
+    <section class="view" id="view-public">
+      <div class="hero" style="margin-bottom:16px"><div class="eyebrow">SHARED SPACE</div><h3>المساحة العامة</h3><p>كل ما تضعه هنا يمكن لكل المستخدمين والضيوف مشاهدته. نسخ ملفاتك هنا لا يحذف الأصل من مساحتك.</p></div>
+      <div class="file-toolbar"><input id="searchPublic" class="search" placeholder="ابحث في المساحة العامة..."><button id="newPublicFolderBtn" class="btn btn-small">＋ مجلد</button><button id="uploadPublicBtn" class="btn btn-gold btn-small">↑ رفع ملفات</button><input id="publicFileInput" type="file" multiple hidden></div>
+      <div id="publicBreadcrumb" class="breadcrumb"></div><div class="file-panel"><div class="file-head"><span>الاسم</span><span>النوع</span><span>الحجم</span><span>الإجراءات</span></div><div id="publicRows"><div class="empty">جاري تحميل المساحة العامة...</div></div></div>
+    </section>
     <section class="view" id="view-spaces">
-      <div class="section-head">
-        <div><h3>مساحات المستخدمين</h3><p>أنشئ مساحة مستقلة وحدد اسمها وسعتها وكلمة مرور اختيارية.</p></div>
-        <button class="btn btn-gold" id="addSpaceButton">＋ إنشاء مساحة</button>
-      </div>
-      <div class="spaces-panel"><div class="spaces-grid" id="spacesGrid"><div class="empty">جارٍ تحميل المساحات…</div></div></div>
+      <div class="section-head"><div><h3>مركز إدارة الحسابات</h3><p>إنشاء الحسابات، ضبط الصلاحيات، استعراض الملفات وإدارة الاستعادة</p></div><button id="createUserBtn" class="btn btn-gold btn-small">＋ حساب جديد</button></div>
+      <div class="section-head"><div><h3>الحسابات والمساحات</h3></div><button id="reloadUsersBtn" class="btn btn-small">↻ تحديث</button></div>
+      <div id="spacesGrid" class="space-grid"><div class="empty">جاري تحميل المستخدمين...</div></div>
+      <div class="section-head"><div><h3>طلبات استعادة كلمة المرور</h3><p>موافقة المسؤول تنشئ رمزًا مؤقتًا صالحًا لمدة 30 دقيقة.</p></div><button id="reloadRequestsBtn" class="btn btn-small">↻ تحديث</button></div>
+      <div id="requestsList"><div class="empty">لا توجد طلبات حتى الآن.</div></div>
     </section>
   </main>
 </div>
-
-<div class="modal-backdrop" id="modalBackdrop">
-  <section class="modal" id="modalBox"></section>
-</div>
-<div class="modal-backdrop" id="previewBackdrop">
-  <section style="width:min(1050px,96vw)">
-    <div class="preview-title"><strong id="previewName">معاينة الملف</strong><button class="btn btn-small" id="closePreview">إغلاق</button></div>
-    <div class="preview-content" id="previewContent"></div>
-  </section>
-</div>
-<div class="toast-wrap" id="toastWrap"></div>
-
+</section>
+<div id="modalBackdrop" class="modal-backdrop"><div id="modalBox" class="modal"></div></div>
+<div id="previewBackdrop" class="preview-backdrop"><div class="modal wide"><div class="section-head"><h3 id="previewTitle">معاينة</h3><button id="closePreview" class="btn btn-small">إغلاق ×</button></div><div id="previewContent" class="preview-content"></div></div></div>
+<div id="toast" class="toast"></div>
 <script>
 (function(){
 "use strict";
-var me=null, currentPath="", allItems=[], currentView="dashboard", activeSpace=null;
 var $=function(id){return document.getElementById(id)};
-var api=async function(url,options){
-  options=options||{};
-  options.credentials="same-origin";
-  if(options.body && !(options.body instanceof FormData) && !options.headers){options.headers={"Content-Type":"application/json"}}
-  var response=await fetch(url,options);
-  var data={};
-  try{data=await response.json()}catch(e){}
-  if(!response.ok){throw new Error(data.error||("خطأ في الاتصال: "+response.status))}
-  return data;
-};
-var esc=function(value){return String(value==null?"":value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
-var fmt=function(bytes){
-  bytes=Number(bytes)||0;
-  if(bytes<1024)return bytes+" B";
-  var units=["KB","MB","GB","TB","PB"],i=-1;
-  do{bytes/=1024;i++}while(bytes>=1024&&i<units.length-1);
-  return bytes.toFixed(bytes>=100?0:bytes>=10?1:2)+" "+units[i];
-};
-var percent=function(used,total){if(!total||total<=0)return 0;return Math.max(0,Math.min(100,(used/total)*100))};
-var toast=function(message,bad){
-  var node=document.createElement("div");node.className="toast"+(bad?" bad":"");node.textContent=message;
-  $("toastWrap").appendChild(node);setTimeout(function(){node.remove()},3500);
-};
-var showAuth=function(mode,error){
-  $("authScreen").classList.remove("hidden");$("app").classList.add("hidden");
-  $("loginForm").classList.toggle("hidden",mode!=="login");
-  $("setupForm").classList.toggle("hidden",mode!=="setup");
-  $("authTitle").textContent=mode==="setup"?"أنشئ حساب المسؤول":"مرحباً بعودتك";
-  $("authDescription").textContent=mode==="setup"?"هذه أول مرة يتم فيها تشغيل MOAAZ CLOUD. أنشئ حساب المسؤول لتبدأ إدارة التخزين.":"سجّل الدخول للوصول إلى مساحة التخزين الخاصة بك.";
-  $("authError").textContent=error||"";
-};
-var showApp=function(user){
-  me=user;$("authScreen").classList.add("hidden");$("app").classList.remove("hidden");
-  var initial=(user.name||user.username||"M").trim().charAt(0).toUpperCase();
-  $("sideAvatar").textContent=initial;$("topAvatar").textContent=initial;
-  $("sideName").textContent=user.name;$("topName").textContent=user.name;
-  $("sideRole").textContent=user.admin?"مسؤول النظام":"مساحة مستخدم";
-  $("welcomeTitle").textContent="أهلاً بك، "+user.name;
-  $("accountType").textContent=user.admin?"مسؤول":"مستخدم";
-  $("accountHint").textContent=user.admin?"إدارة النظام والمساحات":"مساحتك مستقلة عن باقي المستخدمين";
-  $("spacesNav").classList.toggle("hidden",!user.admin);
-  $("quickSpaces").classList.toggle("hidden",!user.admin);
-  switchView("dashboard");refreshStorage();loadFiles();
-};
-var boot=async function(){
-  try{
-    var data=await api("/api/me");
-    if(data.setupRequired){showAuth("setup");return}
-    showApp(data);
-  }catch(err){
-    if(err.message.indexOf("سجّل الدخول")>=0||err.message.indexOf("انتهت الجلسة")>=0||err.message.indexOf("401")>=0){showAuth("login");return}
-    showAuth("login",err.message);
-  }
-};
-var switchView=function(view){
-  if(view==="spaces"&&(!me||!me.admin)){view="dashboard"}
-  currentView=view;
-  document.querySelectorAll(".view").forEach(function(node){node.classList.toggle("active",node.id==="view-"+view)});
-  document.querySelectorAll(".nav-btn").forEach(function(node){node.classList.toggle("active",node.dataset.view===view)});
-  var titles={dashboard:["نظرة عامة","ملخص مساحة التخزين الخاصة بك"],files:["ملفاتي","استعراض ورفع وتنظيم الملفات"],spaces:["مساحات المستخدمين","إدارة الحسابات والسعات المخصصة"]};
-  $("pageTitle").textContent=titles[view][0];$("pageSubtitle").textContent=titles[view][1];
-  if(view==="files")loadFiles();
-  if(view==="spaces")loadSpaces();
-};
-var refreshStorage=async function(){
-  try{
-    var d=await api("/api/storage");
-    $("diskStatus").textContent="الهارد متصل";
-    $("diskUsed").textContent=fmt(d.usedBytes);$("diskFree").textContent=fmt(d.availableBytes);$("diskTotal").textContent=fmt(d.totalBytes);
-    $("diskBar").style.width=percent(d.usedBytes,d.totalBytes)+"%";
-    $("miniPercent").textContent=percent(d.usedBytes,d.totalBytes).toFixed(1)+"%";
-    $("miniBar").style.width=percent(d.usedBytes,d.totalBytes)+"%";
-    $("miniUsed").textContent=fmt(d.usedBytes)+" مستخدم";$("miniFree").textContent=fmt(d.availableBytes)+" متاح";
-    $("myUsed").textContent=fmt(d.spaceUsedBytes);
-    if(d.quotaBytes>0){
-      $("myQuota").textContent=fmt(d.quotaBytes)+" الحد المخصص";
-      $("myQuotaBar").style.width=percent(d.spaceUsedBytes,d.quotaBytes)+"%";
-    }else{$("myQuota").textContent="بدون حد مخصص";$("myQuotaBar").style.width="0%"}
-  }catch(err){$("diskStatus").textContent="تعذر قراءة الهارد";toast(err.message,true)}
-};
-var kindOf=function(item){
-  if(item.dir)return "folder";
-  var ext=item.name.toLowerCase().split(".").pop();
-  if(["jpg","jpeg","png","gif","webp","bmp","svg"].indexOf(ext)>=0)return "image";
-  if(["mp4","webm","mov","m4v","ogv"].indexOf(ext)>=0)return "video";
-  if(ext==="pdf")return "pdf";
-  return "file";
-};
-var iconSvg=function(kind){
-  if(kind==="folder")return '<svg viewBox="0 0 24 24" fill="none"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h5l2 2h7A1.5 1.5 0 0 1 20.5 9.5v8A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5v-10Z" stroke="currentColor" stroke-width="1.6"/></svg>';
-  if(kind==="image")return '<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2.5" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10" r="2" stroke="currentColor" stroke-width="1.5"/><path d="m4 17 5-4 3 2 3-3 5 5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
-  if(kind==="video")return '<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.6"/><path d="m10 9 5 3-5 3V9Z" fill="currentColor"/></svg>';
-  if(kind==="pdf")return '<svg viewBox="0 0 24 24" fill="none"><path d="M6 3.5h8l4 4V20H6V3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 3.5V8h4M8.5 15.5h7M8.5 12h7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
-  return '<svg viewBox="0 0 24 24" fill="none"><path d="M6 3.5h8l4 4V20H6V3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 3.5V8h4" stroke="currentColor" stroke-width="1.5"/></svg>';
-};
-var joinPath=function(path,name){return path?path+"/"+name:name};
-var fileUrl=function(path){return "/api/file?path="+encodeURIComponent(path)};
-var loadFiles=async function(){
-  try{
-    var data=await api("/api/list?path="+encodeURIComponent(currentPath));
-    allItems=data.items||[];renderFiles();
-  }catch(err){$("fileRows").innerHTML='<div class="empty"><div><strong>تعذر عرض الملفات</strong>'+esc(err.message)+'</div></div>'}
-};
-var renderFiles=function(){
-  var search=$("searchFiles").value.trim().toLowerCase();
-  var items=allItems.filter(function(x){return x.name.toLowerCase().indexOf(search)>=0});
-  $("fileCount").textContent=items.length+" عنصر";
-  var crumbs=currentPath?currentPath.split("/").filter(Boolean):[];
-  var html='<button data-crumb="-1">الرئيسية</button>';
-  var acc="";
-  crumbs.forEach(function(part,index){acc=acc?acc+"/"+part:part;html+='<span>›</span><button data-crumb="'+index+'">'+esc(part)+'</button>'});
-  $("breadcrumb").innerHTML=html;
-  if(!items.length){$("fileRows").innerHTML='<div class="empty"><div><strong>لا توجد ملفات هنا</strong>ابدأ برفع ملف أو أنشئ مجلداً جديداً.</div></div>';return}
-  var rows=items.map(function(item){
-    var kind=kindOf(item),path=joinPath(currentPath,item.name);
-    var type=item.dir?"مجلد":kind==="image"?"صورة":kind==="video"?"فيديو":kind==="pdf"?"PDF":"ملف";
-    var modified=item.modified?new Date(item.modified*1000).toLocaleDateString("ar-EG"):"";
-    return '<div class="file-row"><div class="file-name"><div class="file-icon '+kind+'">'+iconSvg(kind)+'</div><div class="file-copy"><b title="'+esc(item.name)+'">'+esc(item.name)+'</b><small>'+esc(modified)+'</small></div></div><div class="file-meta" style="direction:rtl">'+type+'</div><div class="file-meta">'+(item.dir?"—":fmt(item.size))+'</div><div class="file-actions">'+(item.dir?'<button class="icon-btn" data-action="open" data-path="'+esc(path)+'" title="فتح">↪</button>':'<button class="icon-btn" data-action="preview" data-path="'+esc(path)+'" data-name="'+esc(item.name)+'" title="معاينة">◉</button><a class="icon-btn" href="'+fileUrl(path)+'" download="'+esc(item.name)+'" title="تحميل">↓</a>')+'<button class="icon-btn" data-action="rename" data-path="'+esc(path)+'" data-name="'+esc(item.name)+'" title="إعادة تسمية">✎</button><button class="icon-btn" data-action="delete" data-path="'+esc(path)+'" data-name="'+esc(item.name)+'" title="حذف">×</button></div></div>';
-  }).join("");
-  $("fileRows").innerHTML=rows;
-};
-var openModal=function(html){$("modalBox").innerHTML=html;$("modalBackdrop").classList.add("open")};
-var closeModal=function(){$("modalBackdrop").classList.remove("open");$("modalBox").innerHTML=""};
-var promptFolder=function(){
-  openModal('<h3>إنشاء مجلد جديد</h3><p>سيتم إنشاء المجلد داخل المسار الحالي.</p><form id="folderForm"><div class="field"><label>اسم المجلد</label><input id="folderName" maxlength="120" required placeholder="مثلاً: الصور"></div><div class="modal-actions"><button class="btn btn-gold" type="submit">إنشاء المجلد</button><button class="btn" type="button" id="cancelModal">إلغاء</button></div></form>');
-  $("cancelModal").onclick=closeModal;
-  $("folderForm").onsubmit=async function(event){event.preventDefault();try{await api("/api/mkdir",{method:"POST",body:JSON.stringify({path:currentPath,name:$("folderName").value})});closeModal();toast("تم إنشاء المجلد");loadFiles();refreshStorage()}catch(err){toast(err.message,true)}};
-};
-var promptRename=function(path,name){
-  openModal('<h3>إعادة تسمية</h3><p>اكتب الاسم الجديد للعنصر.</p><form id="renameForm"><div class="field"><label>الاسم الجديد</label><input id="renameName" maxlength="180" required value="'+esc(name)+'"></div><div class="modal-actions"><button class="btn btn-gold" type="submit">حفظ الاسم</button><button class="btn" type="button" id="cancelModal">إلغاء</button></div></form>');
-  $("cancelModal").onclick=closeModal;
-  $("renameForm").onsubmit=async function(event){event.preventDefault();try{await api("/api/rename",{method:"POST",body:JSON.stringify({path:path,name:$("renameName").value})});closeModal();toast("تم تغيير الاسم");loadFiles()}catch(err){toast(err.message,true)}};
-};
-var previewFile=function(path,name){
-  var ext=name.toLowerCase().split(".").pop(),url=fileUrl(path),html="";
-  $("previewName").textContent=name;
-  if(["jpg","jpeg","png","gif","webp","bmp","svg"].indexOf(ext)>=0)html='<img alt="'+esc(name)+'" src="'+url+'">';
-  else if(["mp4","webm","mov","m4v","ogv"].indexOf(ext)>=0)html='<video controls autoplay src="'+url+'"></video>';
-  else if(ext==="pdf")html='<iframe title="'+esc(name)+'" src="'+url+'"></iframe>';
-  else{window.open(url,"_blank");return}
-  $("previewContent").innerHTML=html;$("previewBackdrop").classList.add("open");
-};
-var showUpload=function(files){
-  if(!files||!files.length)return;
-  var form=new FormData();form.append("path",currentPath);
-  for(var i=0;i<files.length;i++)form.append("file",files[i],files[i].name);
-  $("uploadStatus").classList.add("show");$("uploadText").textContent="جارٍ رفع "+files.length+" ملف";$("uploadPercent").textContent="0%";$("uploadBar").style.width="0%";
-  var xhr=new XMLHttpRequest();xhr.open("POST","/api/upload");xhr.withCredentials=true;
-  xhr.upload.onprogress=function(event){if(event.lengthComputable){var pct=Math.round(event.loaded/event.total*100);$("uploadPercent").textContent=pct+"%";$("uploadBar").style.width=pct+"%"}};
-  xhr.onload=function(){
-    var data={};try{data=JSON.parse(xhr.responseText)}catch(e){}
-    if(xhr.status>=200&&xhr.status<300){toast("تم رفع الملفات بنجاح");$("uploadText").textContent="اكتمل الرفع";$("uploadPercent").textContent="100%";loadFiles();refreshStorage()}
-    else{toast(data.error||"فشل رفع الملفات",true);$("uploadText").textContent="تعذر إكمال الرفع"}
-    setTimeout(function(){$("uploadStatus").classList.remove("show")},2600);
-  };
-  xhr.onerror=function(){toast("انقطع الاتصال أثناء الرفع",true);$("uploadStatus").classList.remove("show")};
-  xhr.send(form);
-};
-var loadSpaces=async function(){
-  try{
-    var data=await api("/api/spaces");
-    if(!data.spaces.length){$("spacesGrid").innerHTML='<div class="empty">لا توجد مساحات مستخدمين بعد.</div>';return}
-    $("spacesGrid").innerHTML=data.spaces.map(function(space){
-      var p=space.quotaBytes?percent(space.usedBytes,space.quotaBytes):0;
-      return '<article class="space-card"><div class="space-card-top"><div class="space-avatar">'+esc((space.name||"U").charAt(0))+'</div><div class="space-info"><b>'+esc(space.name)+'</b><small>@'+esc(space.username)+'</small></div><span class="role">'+(space.admin?"مسؤول":"مستخدم")+'</span></div><div class="space-stats"><span>المستخدم: '+fmt(space.usedBytes)+'</span><span>'+(space.quotaBytes?fmt(space.quotaBytes):"غير محدود")+'</span></div><div class="space-progress"><i style="width:'+p+'%"></i></div><div class="space-actions"><span class="lock-state">'+(space.hasPassword?"◈ محمية بكلمة مرور":"○ بدون كلمة مرور")+'</span><button class="btn btn-small" data-edit-space="'+esc(space.id)+'">إدارة المساحة</button></div></article>';
-    }).join("");
-    window._spaceList=data.spaces;
-  }catch(err){$("spacesGrid").innerHTML='<div class="empty">'+esc(err.message)+'</div>'}
-};
-var createSpaceModal=function(){
-  openModal('<h3>إنشاء مساحة مستخدم</h3><p>لكل مستخدم مجلد مستقل لا يمكنه استعراض ملفات الحسابات الأخرى.</p><form id="spaceForm"><div class="field"><label>اسم المساحة / المستخدم</label><input id="spaceName" maxlength="80" required placeholder="مثلاً: أحمد"></div><div class="field"><label>اسم الدخول</label><input id="spaceUsername" minlength="3" maxlength="32" required placeholder="ahmed"></div><div class="field"><label>كلمة المرور <span class="hint">(اختيارية)</span></label><input id="spacePassword" type="password" maxlength="120" placeholder="اتركها فارغة للدخول بدون كلمة مرور"></div><div class="field"><label>المساحة المخصصة بالميجابايت</label><input id="spaceQuota" type="number" min="0" max="100000000" value="10240" required><small>اكتب 0 للسماح باستخدام المساحة المتاحة دون حد مخصص.</small></div><div class="modal-actions"><button class="btn btn-gold" type="submit">إنشاء المساحة</button><button class="btn" type="button" id="cancelModal">إلغاء</button></div></form>');
-  $("cancelModal").onclick=closeModal;
-  $("spaceForm").onsubmit=async function(event){event.preventDefault();try{await api("/api/spaces",{method:"POST",body:JSON.stringify({name:$("spaceName").value,username:$("spaceUsername").value,password:$("spacePassword").value,quotaMB:Number($("spaceQuota").value)})});closeModal();toast("تم إنشاء مساحة المستخدم");loadSpaces()}catch(err){toast(err.message,true)}};
-};
-var editSpaceModal=function(id){
-  var space=(window._spaceList||[]).find(function(x){return x.id===id});if(!space)return;
-  var quota=space.quotaBytes?Math.round(space.quotaBytes/1048576):0;
-  openModal('<h3>إدارة مساحة '+esc(space.name)+'</h3><p>يمكنك تغيير الاسم والحد المخصص أو تعيين كلمة مرور جديدة. اترك خيار كلمة المرور غير محدد للاحتفاظ بالإعداد الحالي.</p><form id="editSpaceForm"><div class="field"><label>اسم المساحة</label><input id="editSpaceName" maxlength="80" required value="'+esc(space.name)+'"></div><div class="field"><label>المساحة المخصصة بالميجابايت</label><input id="editSpaceQuota" type="number" min="0" max="100000000" required value="'+quota+'"><small>0 = دون حد مخصص.</small></div><label class="check-line"><input id="changePassword" type="checkbox"> تحديث كلمة المرور أو إزالتها</label><div class="field"><label>كلمة المرور الجديدة</label><input id="editSpacePassword" type="password" maxlength="120" placeholder="فارغة = إزالة كلمة المرور عند تفعيل الخيار"></div><div class="modal-actions"><button class="btn btn-gold" type="submit">حفظ التغييرات</button><button class="btn" type="button" id="cancelModal">إلغاء</button></div></form>');
-  $("cancelModal").onclick=closeModal;
-  $("editSpaceForm").onsubmit=async function(event){event.preventDefault();try{await api("/api/spaces/update",{method:"POST",body:JSON.stringify({id:id,name:$("editSpaceName").value,quotaMB:Number($("editSpaceQuota").value),setPassword:$("changePassword").checked,password:$("editSpacePassword").value})});closeModal();toast("تم تحديث المساحة");loadSpaces()}catch(err){toast(err.message,true)}};
-};
-document.querySelectorAll(".nav-btn").forEach(function(button){button.addEventListener("click",function(){switchView(button.dataset.view)})});
-document.querySelectorAll("[data-go]").forEach(function(button){button.addEventListener("click",function(){switchView(button.dataset.go)})});
-$("loginForm").onsubmit=async function(event){event.preventDefault();$("authError").textContent="";try{await api("/api/login",{method:"POST",body:JSON.stringify({username:$("loginUsername").value,password:$("loginPassword").value})});await boot()}catch(err){$("authError").textContent=err.message}};
-$("setupForm").onsubmit=async function(event){event.preventDefault();$("authError").textContent="";try{await api("/api/setup",{method:"POST",body:JSON.stringify({name:$("adminName").value,username:$("adminUsername").value,password:$("adminPassword").value})});await boot()}catch(err){$("authError").textContent=err.message}};
-$("logoutBtn").onclick=async function(){try{await api("/api/logout",{method:"POST"});me=null;showAuth("login")}catch(err){toast(err.message,true)}};
-$("refreshStorage").onclick=refreshStorage;
-$("reloadFiles").onclick=loadFiles;
-$("fileRows").addEventListener("click",function(event){
-  var button=event.target.closest("[data-action]");if(!button)return;
-  var action=button.dataset.action,path=button.dataset.path,name=button.dataset.name;
-  if(action==="open"){currentPath=path;loadFiles()}
-  if(action==="preview")previewFile(path,name);
-  if(action==="rename")promptRename(path,name);
-  if(action==="delete"){if(confirm("حذف "+name+"؟ لا يمكن التراجع عن هذا الإجراء.")){api("/api/delete",{method:"POST",body:JSON.stringify({path:path})}).then(function(){toast("تم الحذف");loadFiles();refreshStorage()}).catch(function(err){toast(err.message,true)})}}
-});
-$("breadcrumb").addEventListener("click",function(event){
-  var button=event.target.closest("[data-crumb]");if(!button)return;
-  var index=Number(button.dataset.crumb),parts=currentPath?currentPath.split("/"):[];currentPath=index<0?"":parts.slice(0,index+1).join("/");loadFiles();
-});
-$("searchFiles").addEventListener("input",renderFiles);
-$("uploadButton").onclick=function(){$("fileInput").click()};
-$("fileInput").onchange=function(){showUpload(this.files);this.value=""};
-$("newFolderButton").onclick=promptFolder;
-$("quickFolder").onclick=function(){switchView("files");promptFolder()};
-$("quickUpload").onclick=function(){switchView("files");$("fileInput").click()};
-$("addSpaceButton").onclick=createSpaceModal;
-$("spacesGrid").addEventListener("click",function(event){var button=event.target.closest("[data-edit-space]");if(button)editSpaceModal(button.dataset.editSpace)});
-$("closePreview").onclick=function(){$("previewBackdrop").classList.remove("open");$("previewContent").innerHTML=""};
-$("previewBackdrop").addEventListener("click",function(event){if(event.target===$("previewBackdrop")){$("previewBackdrop").classList.remove("open");$("previewContent").innerHTML=""}});
-$("modalBackdrop").addEventListener("click",function(event){if(event.target===$("modalBackdrop"))closeModal()});
-document.addEventListener("keydown",function(event){if(event.key==="Escape"){closeModal();$("previewBackdrop").classList.remove("open");$("previewContent").innerHTML=""}});
+var me=null,accounts=[],selected=null,currentView="dashboard",currentScope="private",currentPath="",publicPath="",allItems=[],publicItems=[],inspecting=null,inspectPath="";
+function esc(value){return String(value==null?"":value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function fmt(bytes){bytes=Number(bytes)||0;var units=["B","KB","MB","GB","TB"],i=0;while(bytes>=1024&&i<units.length-1){bytes/=1024;i++}return (i===0?Math.round(bytes):bytes.toFixed(bytes>=100?0:1))+" "+units[i]}
+function pct(a,b){return b?Math.max(0,Math.min(100,(a/b)*100)):0}
+function toast(message,bad){var el=$("toast");el.textContent=message;el.classList.toggle("bad",!!bad);el.classList.add("show");clearTimeout(window._toastTimer);window._toastTimer=setTimeout(function(){el.classList.remove("show")},3300)}
+async function api(url,options){options=options||{};options.credentials="same-origin";options.headers=options.headers||{};if(options.body&&!(options.body instanceof FormData))options.headers["Content-Type"]="application/json";var response=await fetch(url,options);var data={};try{data=await response.json()}catch(e){}if(!response.ok)throw new Error(data.error||("HTTP "+response.status));return data}
+function authMode(mode){$("setupPanel").classList.toggle("hidden",mode!=="setup");$("pickerPanel").classList.toggle("hidden",mode!=="picker");$("resetPanel").classList.toggle("hidden",mode!=="reset");$("auth").style.display="block";$("app").style.display="none"}
+function renderAccounts(){var grid=$("accountGrid");if(!accounts.length){grid.innerHTML='<div class="hint">لا توجد حسابات بعد.</div>';return}grid.innerHTML=accounts.map(function(a){return '<button class="account" data-account="'+esc(a.username)+'"><span class="avatar">'+esc((a.name||"م").slice(0,1))+'</span><span class="account-info"><b>'+esc(a.name)+'</b><small>@'+esc(a.username)+'</small></span><span class="pill">'+(a.owner?"مالك":a.admin?"أدمن":"مستخدم")+'</span></button>'}).join("")}
+async function loadAccounts(){try{var data=await api("/api/accounts");accounts=data.accounts||[];renderAccounts()}catch(e){$("accountGrid").innerHTML='<div class="hint">تعذر تحميل الحسابات: '+esc(e.message)+'</div>'}}
+function chooseAccount(username){selected=accounts.find(function(a){return a.username===username});if(!selected)return;$("loginPanel").classList.remove("hidden");$("selectedName").textContent=selected.name;$("selectedHint").textContent=selected.hasPassword?"الحساب محمي بكلمة مرور.":"الحساب بدون كلمة مرور."; $("passwordField").classList.toggle("hidden",!selected.hasPassword);$("loginPassword").value="";$("authError").textContent="";$("loginPassword").focus()}
+async function boot(){try{var data=await api("/api/me");if(data.setupRequired){authMode("setup");return}me=data;showApp()}catch(e){authMode("picker");$("loginPanel").classList.add("hidden");await loadAccounts()}}
+function showApp(){ $("auth").style.display="none";$("app").style.display="block";$("profileName").textContent=me.name;$("profileRole").textContent=me.owner?"المالك الأساسي":me.admin?"مسؤول النظام":me.guest?"ضيف":"مساحة خاصة";$("profileAvatar").textContent=(me.name||"م").slice(0,1);$("welcomeTitle").textContent="أهلاً بك، "+me.name;$("adminNav").classList.toggle("hidden",!me.admin);$("quickAdmin").classList.toggle("hidden",!me.admin);$("privateNav").classList.toggle("hidden",!!me.guest);$("quickPrivate").classList.toggle("hidden",!!me.guest);$("quickAdmin").classList.toggle("hidden",!me.admin);if(me.guest){currentView="public";switchView("public")}else{switchView("dashboard")}refreshStorage()}
+function switchView(view){if(view==="spaces"&&!me.admin)view="dashboard";if(view==="files"&&me.guest)view="public";currentView=view;document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("active",v.id==="view-"+view)});document.querySelectorAll(".nav-btn").forEach(function(b){b.classList.toggle("active",b.dataset.view===view)});var names={dashboard:["نظرة عامة","ملخص التخزين والنشاط"],files:["ملفاتي الخاصة","مساحة التخزين الشخصية"],public:["المساحة العامة","ملفات مشتركة مع كل المستخدمين والضيوف"],spaces:["إدارة المستخدمين","الحسابات والصلاحيات وطلبات الاستعادة"]};$("pageTitle").textContent=names[view][0];$("pageSubtitle").textContent=names[view][1];if(view==="files")loadFiles("private");if(view==="public")loadFiles("public");if(view==="spaces"){loadSpaces();loadRequests()}}
+async function refreshStorage(){try{var d=await api("/api/storage");$("diskTotal").textContent=fmt(d.totalBytes);$("diskUsed").textContent=fmt(d.usedBytes);$("diskFree").textContent=fmt(d.availableBytes);$("myUsage").textContent=fmt(d.spaceUsedBytes);var p=pct(d.usedBytes,d.totalBytes);$("miniPercent").textContent=p.toFixed(1)+"%";$("miniBar").style.width=p+"%";$("miniDetails").textContent=fmt(d.availableBytes)+" متاح من "+fmt(d.totalBytes)}catch(e){toast(e.message,true)}}
+function fileKind(item){if(item.dir)return"مجلد";var ext=item.name.toLowerCase().split(".").pop();if(["jpg","jpeg","png","gif","webp","bmp","svg"].includes(ext))return"صورة";if(["mp4","webm","mov","m4v"].includes(ext))return"فيديو";if(ext==="pdf")return"PDF";return"ملف"}
+function fileIcon(item){return item.dir?"▰":fileKind(item)==="صورة"?"▧":fileKind(item)==="فيديو"?"▷":fileKind(item)==="PDF"?"▤":"▧"}
+function fileURL(path,scope){return "/api/file?scope="+encodeURIComponent(scope)+"&path="+encodeURIComponent(path)}
+function join(path,name){return path?path+"/"+name:name}
+function renderFileRows(scope,items){var q=$(scope==="public"?"searchPublic":"searchFiles").value.trim().toLowerCase();items=items.filter(function(x){return x.name.toLowerCase().includes(q)});var rows=$(scope==="public"?"publicRows":"fileRows");var canEdit=!!(me&&(me.admin||me.owner||me.guest||me.canUpload||me.canDelete||me.canRename));if(!items.length){rows.innerHTML='<div class="empty"><b>المجلد فارغ</b>ارفع ملفًا أو أنشئ مجلدًا للبدء.</div>';return}rows.innerHTML=items.map(function(item){var path=join(scope==="public"?publicPath:currentPath,item.name);var actions="";if(item.dir){actions+='<button class="icon-btn" data-act="open" data-scope="'+scope+'" data-path="'+esc(path)+'" title="فتح">↪</button>'}else{actions+='<button class="icon-btn" data-act="preview" data-scope="'+scope+'" data-path="'+esc(path)+'" data-name="'+esc(item.name)+'" title="معاينة">◉</button><a class="icon-btn" href="'+fileURL(path,scope)+'" download="'+esc(item.name)+'" title="تحميل">↓</a>'}if(scope==="private"&&!me.guest&&me.canShare)actions+='<button class="icon-btn" data-act="share" data-path="'+esc(path)+'" title="نسخ للعامة">◎</button>';if(canEdit&&(me.admin||me.owner||me.guest||me.canRename))actions+='<button class="icon-btn" data-act="rename" data-scope="'+scope+'" data-path="'+esc(path)+'" data-name="'+esc(item.name)+'" title="إعادة تسمية">✎</button>';if(canEdit&&(me.admin||me.owner||me.guest||me.canDelete))actions+='<button class="icon-btn" data-act="delete" data-scope="'+scope+'" data-path="'+esc(path)+'" data-name="'+esc(item.name)+'" title="حذف">×</button>';return '<div class="file-row"><div class="file-name"><div class="file-icon">'+fileIcon(item)+'</div><div class="file-copy"><b title="'+esc(item.name)+'">'+esc(item.name)+'</b><small>'+new Date(item.modified*1000).toLocaleDateString("ar-EG")+'</small></div></div><div class="file-meta">'+fileKind(item)+'</div><div class="file-meta">'+(item.dir?"—":fmt(item.size))+'</div><div class="file-actions">'+actions+'</div></div>'}).join("")}
+function renderCrumbs(scope){var path=scope==="public"?publicPath:currentPath;var target=$(scope==="public"?"publicBreadcrumb":"breadcrumb");var parts=path?path.split("/"):[];var html='<button data-crumb="-1" data-scope="'+scope+'">الرئيسية</button>';var acc="";parts.forEach(function(p,i){acc=join(acc,p);html+='<span>›</span><button data-crumb="'+i+'" data-scope="'+scope+'">'+esc(p)+'</button>'});target.innerHTML=html}
+async function loadFiles(scope){scope=scope||currentScope;currentScope=scope;var path=scope==="public"?publicPath:currentPath;try{var data=await api("/api/list?scope="+scope+"&path="+encodeURIComponent(path));if(scope==="public"){publicItems=data.items||[];renderFileRows(scope,publicItems)}else{allItems=data.items||[];renderFileRows(scope,allItems)}renderCrumbs(scope)}catch(e){var target=$(scope==="public"?"publicRows":"fileRows");target.innerHTML='<div class="empty"><b>تعذر تحميل الملفات</b>'+esc(e.message)+'</div>'}}
+function modal(html,wide){$("modalBox").classList.toggle("wide",!!wide);$("modalBox").innerHTML=html;$("modalBackdrop").classList.add("open")}
+function closeModal(){$("modalBackdrop").classList.remove("open");$("modalBox").innerHTML=""}
+function showPreview(url,name){$("previewTitle").textContent=name;var ext=name.toLowerCase().split(".").pop(),content="";if(["jpg","jpeg","png","gif","webp","bmp","svg"].includes(ext))content='<img src="'+url+'" alt="'+esc(name)+'">';else if(["mp4","webm","mov","m4v"].includes(ext))content='<video controls autoplay src="'+url+'"></video>';else if(ext==="pdf")content='<iframe style="height:70vh" src="'+url+'"></iframe>';else{window.open(url,"_blank");return}$("previewContent").innerHTML=content;$("previewBackdrop").classList.add("open")}
+function promptFolder(scope){var isPublic=scope==="public",path=isPublic?publicPath:currentPath;modal('<h3>إنشاء مجلد جديد</h3><p>سيتم إنشاء المجلد داخل '+(isPublic?"المساحة العامة":"مساحتك الحالية")+'.</p><form id="folderForm"><div class="field"><label>اسم المجلد</label><input name="name" maxlength="120" required placeholder="مثلاً: الصور"></div><div class="modal-actions"><button class="btn btn-gold">إنشاء المجلد</button><button type="button" class="btn" data-close>إلغاء</button></div></form>');$("folderForm").onsubmit=async function(e){e.preventDefault();try{await api("/api/mkdir",{method:"POST",body:JSON.stringify({path:path,name:this.name.value,scope:isPublic?"public":"private"})});closeModal();toast("تم إنشاء المجلد");loadFiles(scope)}catch(err){toast(err.message,true)}}}
+function promptRename(path,name,scope){modal('<h3>إعادة تسمية العنصر</h3><form id="renameForm"><div class="field"><label>الاسم الجديد</label><input name="name" required maxlength="180" value="'+esc(name)+'"></div><div class="modal-actions"><button class="btn btn-gold">حفظ</button><button type="button" class="btn" data-close>إلغاء</button></div></form>');$("renameForm").onsubmit=async function(e){e.preventDefault();try{await api("/api/rename",{method:"POST",body:JSON.stringify({path:path,name:this.name.value,scope:scope})});closeModal();toast("تم تغيير الاسم");loadFiles(scope)}catch(err){toast(err.message,true)}}}
+function confirmDelete(path,name,scope){if(!confirm("حذف "+name+" نهائيًا؟"))return;api("/api/delete",{method:"POST",body:JSON.stringify({path:path,scope:scope})}).then(function(){toast("تم الحذف");loadFiles(scope);refreshStorage()}).catch(function(e){toast(e.message,true)})}
+function copyPublic(path){if(!confirm("هيتم نسخ العنصر إلى المساحة العامة، والأصل هيفضل في مكانه. متابعة؟"))return;api("/api/public/copy",{method:"POST",body:JSON.stringify({path:path,destination:publicPath})}).then(function(){toast("اتنسخ العنصر للمساحة العامة");loadFiles("public")}).catch(function(e){toast(e.message,true)})}
+function uploadFiles(scope,files){if(!files||!files.length)return;var data=new FormData();data.append("scope",scope);data.append("path",scope==="public"?publicPath:currentPath);for(var i=0;i<files.length;i++)data.append("file",files[i],files[i].name);var box=$("uploadProgress");box.classList.add("show");$("uploadLabel").textContent="جاري رفع "+files.length+" ملف";$("uploadPct").textContent="0%";$("uploadBar").style.width="0%";var xhr=new XMLHttpRequest();xhr.open("POST","/api/upload");xhr.withCredentials=true;xhr.upload.onprogress=function(e){if(e.lengthComputable){var p=Math.round(e.loaded/e.total*100);$("uploadPct").textContent=p+"%";$("uploadBar").style.width=p+"%"}};xhr.onload=function(){var result={};try{result=JSON.parse(xhr.responseText)}catch(e){}if(xhr.status>=200&&xhr.status<300){toast("اكتمل رفع الملفات");loadFiles(scope);refreshStorage()}else toast(result.error||"فشل رفع الملفات",true);setTimeout(function(){box.classList.remove("show")},1800)};xhr.onerror=function(){toast("انقطع الاتصال أثناء الرفع",true);box.classList.remove("show")};xhr.send(data)}
+async function loadSpaces(){try{var data=await api("/api/spaces");var spaces=data.spaces||[];$("spacesGrid").innerHTML=spaces.map(function(s){var role=s.owner?"مالك أساسي":s.admin?"أدمن":"مستخدم";return '<article class="space-card"><div class="space-top"><div class="avatar">'+esc((s.name||"م").slice(0,1))+'</div><div class="space-data"><b>'+esc(s.name)+'</b><small>@'+esc(s.username)+' · '+role+'</small></div><span class="role">'+(s.hasPassword?"محمية":"بدون كلمة مرور")+'</span></div><div class="space-info-row"><span>المستخدم '+fmt(s.usedBytes)+'</span><span>الحد '+(s.quotaBytes?fmt(s.quotaBytes):"غير محدود")+'</span></div><div class="progress"><i style="width:'+(s.quotaBytes?pct(s.usedBytes,s.quotaBytes):0)+'%"></i></div><div class="space-bottom"><span class="hint">'+(s.canUpload?"رفع ✓":"رفع —")+" · "+(s.canDelete?"حذف ✓":"حذف —")+" · "+(s.canShare?"مشاركة ✓":"مشاركة —")+'</span><div class="space-buttons"><button class="btn btn-small" data-inspect="'+esc(s.id)+'">الملفات</button><button class="btn btn-small" data-edit="'+esc(s.id)+'">تعديل</button>'+(s.owner?"":'<button class="btn btn-small btn-danger" data-delete-user="'+esc(s.id)+'">حذف</button>')+'</div></div></article>'}).join("")||'<div class="empty">لا توجد حسابات.</div>';window._spaces=spaces}catch(e){$("spacesGrid").innerHTML='<div class="empty">'+esc(e.message)+'</div>'}}
+async function loadRequests(){try{var d=await api("/api/reset/requests");var list=d.requests||[];$("requestsList").innerHTML=list.map(function(r){return '<div class="request"><div><b>'+esc(r.name)+' <span class="hint">@'+esc(r.username)+'</span></b><small>'+(r.status==="pending"?"بانتظار موافقة المسؤول":"تمت الموافقة — الرمز صالح حتى "+new Date(r.expiresAt*1000).toLocaleTimeString("ar-EG"))+'</small></div><div class="request-actions">'+(r.status==="pending"?'<button class="btn btn-gold btn-small" data-approve="'+esc(r.id)+'">موافقة</button><button class="btn btn-small btn-danger" data-reject="'+esc(r.id)+'">رفض</button>':'<span class="pill">معتمد</span>')+'</div></div>'}).join("")||'<div class="empty">لا توجد طلبات استعادة معلقة.</div>'}catch(e){$("requestsList").innerHTML='<div class="empty">'+esc(e.message)+'</div>'}}
+function createUserModal(){modal('<h3>إنشاء حساب جديد</h3><p>كل حساب جديد يحصل على مساحة خاصة مستقلة. يمكن تغيير الصلاحيات لاحقًا.</p><form id="createUserForm"><div class="row-fields"><div class="field"><label>الاسم الظاهر</label><input name="name" required maxlength="80" placeholder="اسم المستخدم"></div><div class="field"><label>اسم الدخول</label><input name="username" required minlength="3" maxlength="32" placeholder="username"></div></div><div class="field"><label>كلمة مرور (اختيارية)</label><input name="password" type="password" maxlength="120" placeholder="اتركها فارغة للدخول بدون كلمة مرور"></div><div class="field"><label>المساحة بالميجابايت — 0 بلا حد</label><input name="quota" type="number" min="0" max="100000000" value="10240"></div><div class="modal-actions"><button class="btn btn-gold">إنشاء المساحة</button><button type="button" class="btn" data-close>إلغاء</button></div></form>');$("createUserForm").onsubmit=async function(e){e.preventDefault();try{await api("/api/spaces",{method:"POST",body:JSON.stringify({name:this.name.value,username:this.username.value,password:this.password.value,quotaMB:Number(this.quota.value)})});closeModal();toast("تم إنشاء الحساب");loadSpaces()}catch(err){toast(err.message,true)}}}
+function editUserModal(id){var s=(window._spaces||[]).find(function(x){return x.id===id});if(!s)return;modal('<h3>إدارة حساب '+esc(s.name)+'</h3><p>تقدر تعدل بياناته، تحوله لأدمن، أو تتحكم في كل صلاحية بشكل مستقل.</p><form id="manageForm"><div class="row-fields"><div class="field"><label>الاسم</label><input name="name" value="'+esc(s.name)+'" required maxlength="80"></div><div class="field"><label>اسم الدخول</label><input name="username" value="'+esc(s.username)+'" required minlength="3" maxlength="32"></div></div><div class="field"><label>الحد بالميجابايت — 0 بلا حد</label><input name="quota" type="number" min="0" max="100000000" value="'+(s.quotaBytes?Math.round(s.quotaBytes/1048576):0)+'"></div>'+(s.owner?'<div class="pill">حساب المالك الأساسي محمي من تغيير الدور أو الحذف</div>':'<label class="check"><input name="admin" type="checkbox" '+(s.admin?"checked":"")+'> ترقية الحساب إلى أدمن</label>')+'<div class="check-grid"><label class="check"><input name="canUpload" type="checkbox" '+(s.canUpload?"checked":"")+'> رفع وإنشاء مجلدات</label><label class="check"><input name="canDelete" type="checkbox" '+(s.canDelete?"checked":"")+'> حذف الملفات</label><label class="check"><input name="canRename" type="checkbox" '+(s.canRename?"checked":"")+'> إعادة التسمية</label><label class="check"><input name="canShare" type="checkbox" '+(s.canShare?"checked":"")+'> النسخ للمساحة العامة</label></div><div class="field"><label class="check"><input name="changePassword" type="checkbox"> تغيير كلمة المرور</label><input name="password" type="password" maxlength="120" placeholder="كلمة المرور الجديدة أو اتركها فارغة لإزالة كلمة المرور"></div><div class="modal-actions"><button class="btn btn-gold">حفظ التعديلات</button><button type="button" class="btn" data-close>إلغاء</button></div></form>');$("manageForm").onsubmit=async function(e){e.preventDefault();var f=this;try{await api("/api/spaces/manage",{method:"POST",body:JSON.stringify({id:id,name:f.name.value,username:f.username.value,quotaMB:Number(f.quota.value),admin:s.owner?true:f.admin.checked,changePassword:f.changePassword.checked,password:f.password.value,canUpload:f.canUpload.checked,canDelete:f.canDelete.checked,canRename:f.canRename.checked,canShare:f.canShare.checked})});closeModal();toast("تم تحديث بيانات الحساب");loadSpaces()}catch(err){toast(err.message,true)}}}
+async function inspectSpace(id,path){inspecting=id;inspectPath=path||"";var s=(window._spaces||[]).find(function(x){return x.id===id});try{var d=await api("/api/admin/space/list?id="+encodeURIComponent(id)+"&path="+encodeURIComponent(inspectPath));var crumbs=inspectPath?inspectPath.split("/") : [];var crumb='<button class="link-btn" data-inspect-crumb="-1">الرئيسية</button>';var acc="";crumbs.forEach(function(p,i){acc=join(acc,p);crumb+='<span class="hint"> / </span><button class="link-btn" data-inspect-crumb="'+i+'">'+esc(p)+'</button>'});var items=(d.items||[]).map(function(x){var p=join(inspectPath,x.name);return '<button class="inspect-item" data-inspect-open="'+esc(p)+'" data-is-dir="'+x.dir+'"><span>'+ (x.dir?"▰":"▤")+' '+esc(x.name)+'</span><span class="hint">'+(x.dir?"مجلد":fmt(x.size))+'　'+(x.dir?"↪":"فتح ↗")+'</span></button>'}).join("")||'<div class="empty">المجلد فارغ.</div>';modal('<div class="section-head"><div><h3>ملفات '+esc(s?s.name:"المستخدم")+'</h3><p>عرض إداري — لا يتم تعديل الملفات من هنا.</p></div><button class="btn btn-small" data-close>إغلاق</button></div><div class="breadcrumb">'+crumb+'</div><div class="inspector-list">'+items+'</div>',true)}catch(e){toast(e.message,true)}}
+async function resetDecision(id,approve){try{var d=await api("/api/reset/decision",{method:"POST",body:JSON.stringify({id:id,approve:approve})});if(approve&&d.token){modal('<h3>رمز الاستعادة المؤقت</h3><p>انسخ الرمز ووصّله لصاحب الحساب. صالح لمدة 30 دقيقة ويُستخدم مرة واحدة فقط.</p><div class="field"><input id="generatedToken" readonly value="'+esc(d.token)+'"></div><div class="modal-actions"><button id="copyToken" class="btn btn-gold">نسخ الرمز</button><button class="btn" data-close>إغلاق</button></div>');$("copyToken").onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(d.token).then(function(){toast("تم نسخ الرمز")}).catch(function(){ $("generatedToken").select();toast("انسخ الرمز يدويًا")})}}else toast(approve?"تمت الموافقة":"تم رفض الطلب");loadRequests()}catch(e){toast(e.message,true)}}
+document.addEventListener("click",function(e){var a=e.target.closest("[data-account]");if(a){chooseAccount(a.dataset.account);return}var nav=e.target.closest("[data-view]");if(nav){switchView(nav.dataset.view);return}var go=e.target.closest("[data-go]");if(go){switchView(go.dataset.go);return}var close=e.target.closest("[data-close]");if(close){closeModal();return}var act=e.target.closest("[data-act]");if(act){var scope=act.dataset.scope,path=act.dataset.path,name=act.dataset.name;if(act.dataset.act==="open"){if(scope==="public")publicPath=path;else currentPath=path;loadFiles(scope)}if(act.dataset.act==="preview")showPreview(fileURL(path,scope),name);if(act.dataset.act==="rename")promptRename(path,name,scope);if(act.dataset.act==="delete")confirmDelete(path,name,scope);if(act.dataset.act==="share")copyPublic(path);return}var crumb=e.target.closest("[data-crumb]");if(crumb){var index=Number(crumb.dataset.crumb),scope=crumb.dataset.scope,parts=(scope==="public"?publicPath:currentPath).split("/").filter(Boolean),v=index<0?"":parts.slice(0,index+1).join("/");if(scope==="public")publicPath=v;else currentPath=v;loadFiles(scope);return}var ed=e.target.closest("[data-edit]");if(ed){editUserModal(ed.dataset.edit);return}var ins=e.target.closest("[data-inspect]");if(ins){inspectSpace(ins.dataset.inspect,"");return}var del=e.target.closest("[data-delete-user]");if(del){var id=del.dataset.deleteUser;if(confirm("حذف الحساب ومساحته وجميع ملفاته نهائيًا؟ لا يمكن التراجع.")){api("/api/spaces/delete",{method:"POST",body:JSON.stringify({id:id})}).then(function(){toast("تم حذف الحساب وملفاته");loadSpaces()}).catch(function(x){toast(x.message,true)})}return}var ap=e.target.closest("[data-approve]");if(ap){resetDecision(ap.dataset.approve,true);return}var re=e.target.closest("[data-reject]");if(re){resetDecision(re.dataset.reject,false);return}var io=e.target.closest("[data-inspect-open]");if(io){if(io.dataset.isDir==="true")inspectSpace(inspecting,io.dataset.inspectOpen);else{var s=(window._spaces||[]).find(function(x){return x.id===inspecting});window.open("/api/admin/space/file?id="+encodeURIComponent(inspecting)+"&path="+encodeURIComponent(io.dataset.inspectOpen),"_blank")}return}var ic=e.target.closest("[data-inspect-crumb]");if(ic){var i=Number(ic.dataset.inspectCrumb),parts=inspectPath?inspectPath.split("/"):[];inspectSpace(inspecting,i<0?"":parts.slice(0,i+1).join("/"));return}});
+$("setupForm").onsubmit=async function(e){e.preventDefault();try{await api("/api/setup",{method:"POST",body:JSON.stringify({name:$("setupName").value,username:$("setupUsername").value,password:$("setupPassword").value})});await boot()}catch(err){toast(err.message,true)}};
+$("loginForm").onsubmit=async function(e){e.preventDefault();$("authError").textContent="";try{await api("/api/login",{method:"POST",body:JSON.stringify({username:selected.username,password:$("loginPassword").value})});await boot()}catch(err){$("authError").textContent=err.message}};
+$("backAccounts").onclick=function(){$("loginPanel").classList.add("hidden");selected=null};
+$("forgotBtn").onclick=function(){$("resetUsername").value=selected?selected.username:"";authMode("reset")};
+$("backFromReset").onclick=function(){authMode("picker");loadAccounts()};
+$("sendReset").onclick=async function(){try{var d=await api("/api/reset/request",{method:"POST",body:JSON.stringify({username:$("resetUsername").value})});$("resetMsg").textContent=d.message;toast("تم إرسال الطلب") }catch(e){$("resetMsg").textContent=e.message}};
+$("resetForm").onsubmit=async function(e){e.preventDefault();try{await api("/api/reset/password",{method:"POST",body:JSON.stringify({username:$("resetUsername").value,token:$("resetToken").value,password:$("resetPassword").value})});toast("تم تحديث كلمة المرور. سجل دخولك الآن.");authMode("picker");loadAccounts()}catch(err){$("resetMsg").textContent=err.message}};
+$("guestBtn").onclick=async function(){try{await api("/api/guest",{method:"POST"});await boot()}catch(e){toast(e.message,true)}};
+$("logoutBtn").onclick=async function(){try{await api("/api/logout",{method:"POST"});me=null;accounts=[];selected=null;authMode("picker");await loadAccounts()}catch(e){toast(e.message,true)}};
+$("refreshBtn").onclick=function(){refreshStorage();if(currentView==="files")loadFiles("private");if(currentView==="public")loadFiles("public");if(currentView==="spaces"){loadSpaces();loadRequests()}};
+$("newFolderBtn").onclick=function(){promptFolder("private")};$("newPublicFolderBtn").onclick=function(){promptFolder("public")};
+$("uploadBtn").onclick=function(){if(!me.canUpload&&!me.admin&&!me.owner){toast("ليس لديك إذن الرفع",true);return}$("fileInput").click()};$("uploadPublicBtn").onclick=function(){if(!me.canUpload&&!me.admin&&!me.owner&&!me.guest){toast("ليس لديك إذن الرفع",true);return}$("publicFileInput").click()};
+$("fileInput").onchange=function(){uploadFiles("private",this.files);this.value=""};$("publicFileInput").onchange=function(){uploadFiles("public",this.files);this.value=""};
+$("searchFiles").oninput=function(){renderFileRows("private",allItems)};$("searchPublic").oninput=function(){renderFileRows("public",publicItems)};
+document.querySelectorAll("[data-scope]").forEach(function(b){b.addEventListener("click",function(){document.querySelectorAll("[data-scope]").forEach(function(x){x.classList.toggle("active",x===b)});switchView(b.dataset.scope==="public"?"public":"files")})});
+$("createUserBtn").onclick=createUserModal;$("reloadUsersBtn").onclick=loadSpaces;$("reloadRequestsBtn").onclick=loadRequests;
+$("modalBackdrop").onclick=function(e){if(e.target===$("modalBackdrop"))closeModal()};$("closePreview").onclick=function(){$("previewBackdrop").classList.remove("open");$("previewContent").innerHTML=""};$("previewBackdrop").onclick=function(e){if(e.target===$("previewBackdrop")){$("previewBackdrop").classList.remove("open");$("previewContent").innerHTML=""}};
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeModal();$("previewBackdrop").classList.remove("open")}});
 boot();
 })();
 </script>
