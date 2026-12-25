@@ -99,7 +99,7 @@ type SpaceSummary struct {
 
 var (
 	stateMu   sync.RWMutex
-	cloud     = CloudState{Version: 1, Spaces: []Space{}}
+	cloud     = CloudState{Version: 2, Spaces: []Space{}}
 	sessionMu sync.Mutex
 	sessions  = map[string]Session{}
 )
