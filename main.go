@@ -106,7 +106,7 @@ func main() {
 		r.Body = http.MaxBytesReader(w, r.Body, 1024*1024*1024)
 		mediaType := r.Header.Get("Content-Type")
 		_, params, err := mime.ParseMediaType(mediaType)
-		if err != nil || !strings.HasPrefix(params["boundary"], "") || params["boundary"] == "" {
+		if err != nil || params["boundary"] == "" {
 			http.Error(w, "invalid multipart request", http.StatusBadRequest)
 			return
 		}
