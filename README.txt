@@ -7,12 +7,14 @@ Features
 --------
 - Arabic RTL dashboard with a dark and gold interface.
 - First-run administrator setup and password-protected login.
-- Separate private directory for every user.
+- Separate private directory for every standard user.
 - Optional password on each user account.
 - Per-user storage quota, enforced during uploads.
 - Disk capacity and user-space usage display.
 - File upload, download, preview, rename, delete, and folder creation.
-- All user file operations are scoped to the signed-in user's directory.
+- Standard-user file operations are scoped to that user's directory.
+- The administrator can still see existing files in the USB root; reserved
+  system metadata and the private users directory are hidden from the file view.
 - Configuration is stored on the mounted USB drive at .moaaz-cloud/state.json.
 
 Router target

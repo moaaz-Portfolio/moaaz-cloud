@@ -185,8 +185,10 @@ func loadState() error {
 	cloud = loaded
 	stateMu.Unlock()
 	for _, space := range loaded.Spaces {
-		if err := os.MkdirAll(spacePath(space.ID), 0777); err != nil {
-			return err
+		if !space.Admin {
+			if err := os.MkdirAll(spacePath(space.ID), 0777); err != nil {
+				return err
+			}
 		}
 	}
 	return nil
@@ -194,6 +196,43 @@ func loadState() error {
 
 func spacePath(id string) string {
 	return filepath.Join(usersDir, id)
+}
+
+func spaceHome(space Space) string {
+	if space.Admin {
+		return rootDir
+	}
+	return spacePath(space.ID)
+}
+
+func spaceUsage(space Space) (int64, error) {
+	if !space.Admin {
+		return spaceUsage(space)
+	}
+	var used int64
+	err := filepath.Walk(rootDir, func(path string, info os.FileInfo, walkErr error) error {
+		if walkErr != nil {
+			return walkErr
+		}
+		if path != rootDir {
+			rel, err := filepath.Rel(rootDir, path)
+			if err != nil {
+				return err
+			}
+			first := strings.Split(rel, string(os.PathSeparator))[0]
+			if first == "users" || first == ".moaaz-cloud" {
+				if info.IsDir() {
+					return filepath.SkipDir
+				}
+				return nil
+			}
+		}
+		if !info.IsDir() {
+			used += info.Size()
+		}
+		return nil
+	})
+	return used, err
 }
 
 func randomBytes(size int) ([]byte, error) {
@@ -407,6 +446,16 @@ func safeUserPath(base, relative string) (string, error) {
 	if !pathWithin(root, parent) {
 		return "", errors.New("المسار خارج المساحة الخاصة")
 	}
+	if filepath.Clean(base) == filepath.Clean(rootDir) {
+		rel, relErr := filepath.Rel(root, target)
+		if relErr != nil {
+			return "", relErr
+		}
+		first := strings.Split(rel, string(os.PathSeparator))[0]
+		if first == "users" || first == ".moaaz-cloud" {
+			return "", errors.New("هذا المسار محجوز للنظام")
+		}
+	}
 	if info, err := os.Lstat(target); err == nil {
 		if info.Mode()&os.ModeSymlink != 0 {
 			return "", errors.New("الروابط الرمزية غير مسموح بها")
@@ -501,8 +550,8 @@ func handleSetup(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusInternalServerError, "تعذر تأمين كلمة المرور")
 		return
 	}
-	if err := os.MkdirAll(spacePath(id), 0777); err != nil {
-		writeError(w, http.StatusInternalServerError, "تعذر إنشاء مساحة المسؤول على الهارد")
+	if err := os.MkdirAll(rootDir, 0777); err != nil {
+		writeError(w, http.StatusInternalServerError, "تعذر الوصول إلى جذر الهارد")
 		return
 	}
 	cloud.Spaces = append(cloud.Spaces, space)
@@ -553,7 +602,7 @@ func handleMe(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	used, err := directoryUsage(spacePath(space.ID))
+	used, err := spaceUsage(space)
 	if err != nil {
 		writeError(w, http.StatusInternalServerError, "تعذر قراءة مساحة المستخدم")
 		return
@@ -574,7 +623,7 @@ func handleStorage(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusInternalServerError, "تعذر قراءة بيانات الهارد")
 		return
 	}
-	used, err := directoryUsage(spacePath(space.ID))
+	used, err := spaceUsage(space)
 	if err != nil {
 		writeError(w, http.StatusInternalServerError, "تعذر حساب مساحة المستخدم")
 		return
@@ -589,7 +638,7 @@ func handleList(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	dir, err := safeUserPath(spacePath(space.ID), r.URL.Query().Get("path"))
+	dir, err := safeUserPath(spaceHome(space), r.URL.Query().Get("path"))
 	if err != nil {
 		writeError(w, http.StatusBadRequest, "المجلد المطلوب غير صالح")
 		return
@@ -612,7 +661,7 @@ func handleList(w http.ResponseWriter, r *http.Request) {
 	})
 	items := make([]Item, 0, len(entries))
 	for _, entry := range entries {
-		if strings.HasPrefix(entry.Name(), ".moaaz-") {
+		if strings.HasPrefix(entry.Name(), ".moaaz-") || (space.Admin && (entry.Name() == "users" || entry.Name() == ".moaaz-cloud")) {
 			continue
 		}
 		itemInfo, err := entry.Info()
@@ -640,7 +689,7 @@ func handleUpload(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	reader := multipart.NewReader(r.Body, params["boundary"])
-	base := spacePath(space.ID)
+	base := spaceHome(space)
 	used, err := directoryUsage(base)
 	if err != nil {
 		writeError(w, http.StatusInternalServerError, "تعذر حساب مساحة المستخدم")
@@ -765,11 +814,11 @@ func handleMkdir(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusBadRequest, "اسم المجلد غير صالح")
 		return
 	}
-	if _, err := safeUserPath(spacePath(space.ID), input.Path); err != nil {
+	if _, err := safeUserPath(spaceHome(space), input.Path); err != nil {
 		writeError(w, http.StatusBadRequest, "المسار غير صالح")
 		return
 	}
-	target, err := safeUserPath(spacePath(space.ID), filepath.ToSlash(filepath.Join(input.Path, name)))
+	target, err := safeUserPath(spaceHome(space), filepath.ToSlash(filepath.Join(input.Path, name)))
 	if err != nil {
 		writeError(w, http.StatusBadRequest, "المسار غير صالح")
 		return
@@ -797,7 +846,7 @@ func handleDelete(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusBadRequest, "لا يمكن حذف جذر المساحة")
 		return
 	}
-	target, err := safeUserPath(spacePath(space.ID), input.Path)
+	target, err := safeUserPath(spaceHome(space), input.Path)
 	if err != nil {
 		writeError(w, http.StatusBadRequest, "المسار غير صالح")
 		return
@@ -826,7 +875,7 @@ func handleRename(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusBadRequest, "بيانات إعادة التسمية غير صالحة")
 		return
 	}
-	source, err := safeUserPath(spacePath(space.ID), input.Path)
+	source, err := safeUserPath(spaceHome(space), input.Path)
 	if err != nil || strings.TrimSpace(input.Path) == "" {
 		writeError(w, http.StatusBadRequest, "العنصر المطلوب غير صالح")
 		return
@@ -836,7 +885,7 @@ func handleRename(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusBadRequest, "الاسم الجديد غير صالح")
 		return
 	}
-	target, err := safeUserPath(spacePath(space.ID), filepath.ToSlash(filepath.Join(filepath.Dir(input.Path), name)))
+	target, err := safeUserPath(spaceHome(space), filepath.ToSlash(filepath.Join(filepath.Dir(input.Path), name)))
 	if err != nil {
 		writeError(w, http.StatusBadRequest, "المسار الجديد غير صالح")
 		return
@@ -860,7 +909,7 @@ func handleFile(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	target, err := safeUserPath(spacePath(space.ID), r.URL.Query().Get("path"))
+	target, err := safeUserPath(spaceHome(space), r.URL.Query().Get("path"))
 	if err != nil {
 		http.NotFound(w, r)
 		return
@@ -939,7 +988,7 @@ func handleSpaces(w http.ResponseWriter, r *http.Request) {
 	stateMu.RUnlock()
 	summaries := make([]SpaceSummary, 0, len(spaces))
 	for _, space := range spaces {
-		used, err := directoryUsage(spacePath(space.ID))
+		used, err := spaceUsage(space)
 		if err != nil {
 			used = 0
 		}
