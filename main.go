@@ -207,7 +207,7 @@ func spaceHome(space Space) string {
 
 func spaceUsage(space Space) (int64, error) {
 	if !space.Admin {
-		return spaceUsage(space)
+		return directoryUsage(spacePath(space.ID))
 	}
 	var used int64
 	err := filepath.Walk(rootDir, func(path string, info os.FileInfo, walkErr error) error {
