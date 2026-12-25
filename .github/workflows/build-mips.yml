@@ -28,10 +28,10 @@ jobs:
           from pathlib import Path
           import re
           html = Path("index.html").read_text(encoding="utf-8")
-          scripts = re.findall(r"<script>([\\s\\S]*?)</script>", html)
+          scripts = re.findall(r"<script>([\s\S]*?)</script>", html)
           if not scripts:
               raise SystemExit("No inline UI script found")
-          Path("/tmp/moaaz-cloud-ui.js").write_text("\\n".join(scripts), encoding="utf-8")
+          Path("/tmp/moaaz-cloud-ui.js").write_text("\n".join(scripts), encoding="utf-8")
           print("Validated extraction of", len(scripts), "inline script block(s)")
           PY
           node --check /tmp/moaaz-cloud-ui.js
